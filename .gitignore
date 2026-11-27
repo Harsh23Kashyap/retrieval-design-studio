@@ -1,0 +1,9 @@
+source/
+data/
+results/private/
+results/completion-fragment.json
+website/qa/
+website/node_modules/
+__pycache__/
+*.pyc
+.DS_Store
