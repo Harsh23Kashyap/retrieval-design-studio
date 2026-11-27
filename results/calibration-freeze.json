@@ -1,0 +1,16 @@
+{
+  "protocol_sha256": "11a477c6104522c9c8b4bce7f715fafda5ef3df8372cb16118d2989ac1a6414c",
+  "source_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+  "fitted_sha256": "2a4a66bbdd019ea53c6d256f4e696032f18b3fb56d8ef7aae4a07155aed8aa11",
+  "at": "2026-11-27T23:13:00.427867+00:00",
+  "test_started": false,
+  "upper_factor": 18.328,
+  "bound_rank": 23,
+  "calibration_unique_windows": 24,
+  "reference_budget_ns": 7139521.0,
+  "split_counts": {
+    "fit": 500,
+    "calibration": 307,
+    "test": 300
+  }
+}

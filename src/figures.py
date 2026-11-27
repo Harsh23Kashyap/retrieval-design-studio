@@ -7,8 +7,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib import font_manager
-from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,13 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     output = ROOT / "figures"
     output.mkdir(exist_ok=True)
-    font_file = ROOT / "source/manrope.ttf"
-    if not font_file.exists():
-        font = TTFont(ROOT / "website/fonts/manrope/manrope-normal-200-800-latin.woff2")
-        font.flavor = None
-        font.save(font_file)
-    font_manager.fontManager.addfont(font_file)
-    plt.rcParams.update({"font.family": "Manrope", "font.size": 11, "svg.fonttype": "path",
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "svg.fonttype": "path",
                          "svg.hashsalt": "stratos-retrieval-design-v1", "axes.spines.top": False,
                          "axes.spines.right": False, "axes.labelcolor": "#362a30", "text.color": "#362a30",
                          "xtick.color": "#706269", "ytick.color": "#706269", "axes.edgecolor": "#93818a",

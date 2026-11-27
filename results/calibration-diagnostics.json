@@ -1,0 +1,213 @@
+{
+  "scope": "Post-hoc diagnostics only; no new selector or operating point.",
+  "rank23_window": {
+    "window_id": "calibration-04-recurring",
+    "design_id": "tfidf-whole-k5-lru128",
+    "repeat": 2,
+    "predicted_p95_ns": 125.0,
+    "actual_p95_ns": 2291,
+    "ratio": 18.328
+  },
+  "largest_ratio_window": {
+    "window_id": "calibration-03-recurring",
+    "design_id": "bm25-64-k10-lru128",
+    "repeat": 0,
+    "predicted_p95_ns": 125.0,
+    "actual_p95_ns": 2875,
+    "ratio": 23.0
+  },
+  "window_maxima": [
+    {
+      "window_id": "calibration-04-rotating",
+      "design_id": "tfidf-whole-k10-lru128",
+      "repeat": 2,
+      "predicted_p95_ns": 2561997.2469725297,
+      "actual_p95_ns": 2706208,
+      "ratio": 1.0562884106131971
+    },
+    {
+      "window_id": "calibration-01-streaming",
+      "design_id": "tfidf-64-k5-lru128",
+      "repeat": 0,
+      "predicted_p95_ns": 18462803.095720068,
+      "actual_p95_ns": 19873834,
+      "ratio": 1.076425605416711
+    },
+    {
+      "window_id": "calibration-05-rotating",
+      "design_id": "tfidf-64-k5-lru128",
+      "repeat": 2,
+      "predicted_p95_ns": 3113202.376809774,
+      "actual_p95_ns": 3553000,
+      "ratio": 1.1412685620653114
+    },
+    {
+      "window_id": "calibration-06-rotating",
+      "design_id": "bm25-whole-k10-lru128",
+      "repeat": 1,
+      "predicted_p95_ns": 4778892.232643481,
+      "actual_p95_ns": 5867292,
+      "ratio": 1.2277514776169083
+    },
+    {
+      "window_id": "calibration-02-streaming",
+      "design_id": "tfidf-64-k5-off",
+      "repeat": 1,
+      "predicted_p95_ns": 21080614.853917286,
+      "actual_p95_ns": 25972584,
+      "ratio": 1.2320600788915637
+    },
+    {
+      "window_id": "calibration-02-rotating",
+      "design_id": "bm25-64-k5-off",
+      "repeat": 0,
+      "predicted_p95_ns": 21431421.55793484,
+      "actual_p95_ns": 27462542,
+      "ratio": 1.281414857421447
+    },
+    {
+      "window_id": "calibration-03-rotating",
+      "design_id": "tfidf-64-k10-off",
+      "repeat": 1,
+      "predicted_p95_ns": 17754525.05228563,
+      "actual_p95_ns": 22970292,
+      "ratio": 1.2937711334070814
+    },
+    {
+      "window_id": "calibration-02-long-tail",
+      "design_id": "tfidf-64-k10-off",
+      "repeat": 0,
+      "predicted_p95_ns": 16588374.808177626,
+      "actual_p95_ns": 21726500,
+      "ratio": 1.3097425306118244
+    },
+    {
+      "window_id": "calibration-05-long-tail",
+      "design_id": "bm25-64-k5-off",
+      "repeat": 2,
+      "predicted_p95_ns": 18879736.236100946,
+      "actual_p95_ns": 25489125,
+      "ratio": 1.350078448196797
+    },
+    {
+      "window_id": "calibration-04-streaming",
+      "design_id": "tfidf-64-k5-off",
+      "repeat": 0,
+      "predicted_p95_ns": 26243702.437059958,
+      "actual_p95_ns": 39746500,
+      "ratio": 1.514515724117955
+    },
+    {
+      "window_id": "calibration-05-streaming",
+      "design_id": "tfidf-whole-k5-off",
+      "repeat": 0,
+      "predicted_p95_ns": 9250576.833713587,
+      "actual_p95_ns": 14029708,
+      "ratio": 1.5166306114953763
+    },
+    {
+      "window_id": "calibration-06-streaming",
+      "design_id": "bm25-whole-k5-off",
+      "repeat": 0,
+      "predicted_p95_ns": 8343437.248287608,
+      "actual_p95_ns": 12847375,
+      "ratio": 1.5398180171651406
+    },
+    {
+      "window_id": "calibration-03-streaming",
+      "design_id": "tfidf-64-k5-lru128",
+      "repeat": 1,
+      "predicted_p95_ns": 18725755.879280508,
+      "actual_p95_ns": 32972375,
+      "ratio": 1.7608034203032068
+    },
+    {
+      "window_id": "calibration-01-rotating",
+      "design_id": "tfidf-64-k10-off",
+      "repeat": 2,
+      "predicted_p95_ns": 22026846.383388482,
+      "actual_p95_ns": 39963500,
+      "ratio": 1.8143087441758536
+    },
+    {
+      "window_id": "calibration-03-long-tail",
+      "design_id": "tfidf-64-k5-lru128",
+      "repeat": 0,
+      "predicted_p95_ns": 18314331.340191077,
+      "actual_p95_ns": 33623292,
+      "ratio": 1.835900605675577
+    },
+    {
+      "window_id": "calibration-04-long-tail",
+      "design_id": "tfidf-whole-k10-off",
+      "repeat": 2,
+      "predicted_p95_ns": 9056833.730642842,
+      "actual_p95_ns": 20820417,
+      "ratio": 2.2988626731167994
+    },
+    {
+      "window_id": "calibration-06-long-tail",
+      "design_id": "bm25-64-k10-off",
+      "repeat": 2,
+      "predicted_p95_ns": 22615267.310243968,
+      "actual_p95_ns": 74147250,
+      "ratio": 3.278636904124222
+    },
+    {
+      "window_id": "calibration-01-long-tail",
+      "design_id": "tfidf-128-k10-off",
+      "repeat": 0,
+      "predicted_p95_ns": 13931302.003550956,
+      "actual_p95_ns": 53045750,
+      "ratio": 3.8076663607234376
+    },
+    {
+      "window_id": "calibration-02-recurring",
+      "design_id": "bm25-128-k10-lru128",
+      "repeat": 0,
+      "predicted_p95_ns": 125.0,
+      "actual_p95_ns": 792,
+      "ratio": 6.336
+    },
+    {
+      "window_id": "calibration-05-recurring",
+      "design_id": "tfidf-64-k10-lru128",
+      "repeat": 1,
+      "predicted_p95_ns": 125.0,
+      "actual_p95_ns": 875,
+      "ratio": 7.0
+    },
+    {
+      "window_id": "calibration-06-recurring",
+      "design_id": "bm25-128-k10-lru128",
+      "repeat": 1,
+      "predicted_p95_ns": 125.0,
+      "actual_p95_ns": 1250,
+      "ratio": 10.0
+    },
+    {
+      "window_id": "calibration-01-recurring",
+      "design_id": "tfidf-whole-k5-lru128",
+      "repeat": 2,
+      "predicted_p95_ns": 125.0,
+      "actual_p95_ns": 1417,
+      "ratio": 11.336
+    },
+    {
+      "window_id": "calibration-04-recurring",
+      "design_id": "tfidf-whole-k5-lru128",
+      "repeat": 2,
+      "predicted_p95_ns": 125.0,
+      "actual_p95_ns": 2291,
+      "ratio": 18.328
+    },
+    {
+      "window_id": "calibration-03-recurring",
+      "design_id": "bm25-64-k10-lru128",
+      "repeat": 0,
+      "predicted_p95_ns": 125.0,
+      "actual_p95_ns": 2875,
+      "ratio": 23.0
+    }
+  ]
+}

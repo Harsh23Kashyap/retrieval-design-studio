@@ -52,17 +52,22 @@ def select(candidates, budget, multiplier=1, allowed=None):
     return sorted(tied, key=lambda row: (row["predicted_p95_ns"], row["design_id"]))[0]["design_id"]
 
 
-def naive_whole_rank(corpus, query, ranker):
-    bags = {doc: Counter(re.findall(r"\w+", (row["title"] + " " + row["text"]).lower())) for doc, row in corpus.items()}
-    df = Counter(term for bag in bags.values() for term in bag)
+def naive_rank(corpus, query, ranker, chunk):
+    bags = []
+    for doc, row in corpus.items():
+        title = re.findall(r"\w+", row["title"].lower())
+        abstract = re.findall(r"\w+", row["text"].lower())
+        pieces = [abstract] if not chunk else [abstract[i:i + chunk] for i in range(0, len(abstract), chunk)] or [[]]
+        bags.extend((doc, Counter(title + piece)) for piece in pieces)
+    df = Counter(term for _, bag in bags for term in bag)
     n = len(bags)
-    avg = sum(sum(bag.values()) for bag in bags.values()) / n
+    avg = sum(sum(bag.values()) for _, bag in bags) / n
     terms = Counter(re.findall(r"\w+", query.lower()))
     if ranker == "tfidf":
         query_weights = {term: (1 + math.log(count)) * (math.log((n + 1) / (df[term] + 1)) + 1) for term, count in terms.items()}
         query_norm = math.sqrt(sum(value ** 2 for value in query_weights.values())) or 1
-    scored = []
-    for doc, bag in bags.items():
+    scored = {}
+    for doc, bag in bags:
         if ranker == "bm25":
             length = sum(bag.values())
             value = sum(count * math.log(1 + (n - df[term] + .5) / (df[term] + .5)) * 2.2 * bag[term]
@@ -72,8 +77,8 @@ def naive_whole_rank(corpus, query, ranker):
             norm = math.sqrt(sum(value ** 2 for value in weights.values())) or 1
             value = sum(query_weights[term] * weights.get(term, 0) for term in query_weights) / (norm * query_norm)
         if value > 0:
-            scored.append((doc, value))
-    return sorted(scored, key=lambda row: (-row[1], row[0]))[:10]
+            scored[doc] = max(scored.get(doc, 0), value)
+    return sorted(scored.items(), key=lambda row: (-row[1], row[0]))[:10]
 
 
 def forecast(design_id, sequence, queries, indexes, fitted):
@@ -171,6 +176,13 @@ def main():
             near(value, statistics.mean(groups[b] or all_values))
     reference = statistics.median(r["actual_p95_ns"] for r in all_timings["fit"] if r["design_id"] == "bm25-whole-k10-off")
     near(reference, fitted["reference_budget_ns"])
+    fixed_candidates = []
+    for design_id in fitted["quality"]:
+        ranker, unit, depth, _ = metadata(design_id)
+        fixed_candidates.append({"design_id": design_id,
+                                 "predicted_p95_ns": statistics.median(r["actual_p95_ns"] for r in all_timings["fit"] if r["design_id"] == design_id),
+                                 "predicted_recall": statistics.mean(score(fit_rankings[f"{ranker}-{unit}"][q], qrels[q], depth)[0] for q in splits["fit"])})
+    fixed_design = select(fixed_candidates, reference)
     assert len(fitted["calibration_maxima"]) == 24
     calibration_windows = {w["window_id"]: w for w in read("results/private/calibration-windows.json")}
     calibration_predictions = {}
@@ -203,6 +215,15 @@ def main():
         outcomes = [score(all_saved["test"][f"{ranker}-{unit}"][q], qrels[q], depth) for q in splits["test"]]
         near(row["recall"], statistics.mean(r[0] for r in outcomes))
         near(row["ndcg"], statistics.mean(r[1] for r in outcomes))
+    frontiers = read("results/frontiers.json")
+    for window_id in test_windows:
+        candidates = [p for p in points if p["window_id"] == window_id]
+        expected = {p["design_id"] for p in candidates if not any(
+            q["actual_p95_ns"] <= p["actual_p95_ns"] and q["actual_recall"] >= p["actual_recall"]
+            and (q["actual_p95_ns"] < p["actual_p95_ns"] or q["actual_recall"] > p["actual_recall"])
+            for q in candidates)}
+        assert set(frontiers[window_id]) == expected
+        CHECKS["measured_frontiers"] += 1
     for decision in read("results/policy-decisions.json"):
         candidates = [p for p in points if p["window_id"] == decision["window_id"]]
         selected_id = decision["design_id"]
@@ -217,22 +238,35 @@ def main():
             feasible = [p for p in candidates if p["actual_p95_ns"] <= decision["budget_ns"]]
             expected = sorted(feasible, key=lambda p: (-p["actual_recall"], p["actual_p95_ns"], p["design_id"]))[0]["design_id"] if feasible else None
             assert selected_id == expected
+        elif policy == "fixed-bm25":
+            assert selected_id == "bm25-whole-k10-off"
+        elif policy == "fit-fixed":
+            assert selected_id == fixed_design
+        else:
+            raise AssertionError(f"Unknown policy {policy}")
         chosen = next((p for p in candidates if p["design_id"] == selected_id), None)
         assert decision["accepted"] == (chosen is not None)
         assert decision["violation"] == bool(chosen and chosen["actual_p95_ns"] > decision["budget_ns"])
         if chosen:
             near(decision["actual_recall"], chosen["actual_recall"])
+            feasible = [p for p in candidates if p["actual_p95_ns"] <= decision["budget_ns"]]
+            if feasible:
+                near(decision["oracle_quality_regret"], max(0, max(p["actual_recall"] for p in feasible) - chosen["actual_recall"]))
+            else:
+                assert decision["oracle_quality_regret"] is None
         CHECKS["policy_decisions"] += 1
     corpus = {row["_id"]: row for row in map(json.loads, (ROOT / "data/scifact/corpus.jsonl").read_text().splitlines())}
     for q in splits["test"][:2]:
         for ranker in ("bm25", "tfidf"):
-            independent = naive_whole_rank(corpus, queries[q], ranker)
-            saved = all_saved["test"][f"{ranker}-whole"][q]
-            assert [r[0] for r in independent] == [r[0] for r in saved], (q, ranker)
-            for left, right in zip(independent, saved):
-                near(left[1], right[1], 1e-8)
-            CHECKS["naive_document_scan_rankings"] += 1
-    result = {"passed": True, "checks": dict(CHECKS), "scope": "Raw hashes, frozen implementation, exact-text split/cache isolation, per-request p95, fit quality, budget/bound, held-out quality/decisions and independent full-document scoring for two actual queries."}
+            for chunk in (0, 128, 64):
+                independent = naive_rank(corpus, queries[q], ranker, chunk)
+                key = f"{ranker}-{'whole' if not chunk else chunk}"
+                saved = all_saved["test"][key][q]
+                assert [r[0] for r in independent] == [r[0] for r in saved], (q, ranker, chunk)
+                for left, right in zip(independent, saved):
+                    near(left[1], right[1], 1e-8)
+                CHECKS["naive_unit_scan_rankings"] += 1
+    result = {"passed": True, "checks": dict(CHECKS), "scope": "Raw hashes, frozen implementation, exact-text split/cache isolation, per-request p95, fit quality, budget/bound, held-out quality/decisions and independent naive scoring for two actual queries on all six indexes."}
     (ROOT / "results/validation.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))
 

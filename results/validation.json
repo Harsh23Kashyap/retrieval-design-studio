@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": {
+    "frozen_files": 8,
+    "source_members": 4,
+    "timed_design_repeats": 4416,
+    "timed_requests": 565248,
+    "numeric_values": 7018,
+    "measured_frontiers": 24,
+    "policy_decisions": 2664,
+    "naive_unit_scan_rankings": 12
+  },
+  "scope": "Raw hashes, frozen implementation, exact-text split/cache isolation, per-request p95, fit quality, budget/bound, held-out quality/decisions and independent naive scoring for two actual queries on all six indexes."
+}

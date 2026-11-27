@@ -1,0 +1,15 @@
+{
+  "matplotlib": "3.11.1",
+  "source_sha256": {
+    "test-quality.json": "07bc988f46c88aee725b08dc6754e7795316176dcfbc535b557919d00bab7936",
+    "window-designs.json": "679f4cd1228dd5420e6c64a9af465e133e781348b86d7ddd787942df1ee7b034"
+  },
+  "figures": [
+    "latency-prediction.pdf",
+    "latency-prediction.png",
+    "latency-prediction.svg",
+    "retrieval-quality.pdf",
+    "retrieval-quality.png",
+    "retrieval-quality.svg"
+  ]
+}

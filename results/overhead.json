@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-27T23:26:07.536695+00:00",
+  "forecast_batch_repeats": 3,
+  "forecast_batch_unique_windows": 24,
+  "forecast_batch_ns": [
+    269799291,
+    269114667,
+    269440542
+  ],
+  "forecast_amortized_per_window_ns": 11226689.25,
+  "selection_only_calls": 480,
+  "selection_only_median_ns": 1958.0,
+  "selection_only_p95_ns": 3500,
+  "scope": "Auxiliary post-request timing of the same frozen forecast and selection functions. Forecast batch includes feature extraction for the released query dictionary and quality predictions, but excludes source/index loading, training and retrieval. Selection-only cost assumes forecasts already exist. Neither cost is inside the per-request latency budget. Shared Mac background activity remains uncontrolled."
+}

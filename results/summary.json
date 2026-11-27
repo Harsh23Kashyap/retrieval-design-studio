@@ -1,0 +1,1248 @@
+{
+  "repo": "https://github.com/Harsh23Kashyap/retrieval-design-studio",
+  "site": "https://harsh23kashyap.github.io/retrieval-design-studio/",
+  "designs": 24,
+  "indexes": [
+    {
+      "index_id": "bm25-whole",
+      "ranker": "bm25",
+      "chunk": 0,
+      "build_ns": 743232500,
+      "units": 5183,
+      "postings": 633946,
+      "artifact_bytes": 9940398
+    },
+    {
+      "index_id": "bm25-128",
+      "ranker": "bm25",
+      "chunk": 128,
+      "build_ns": 830309792,
+      "units": 11304,
+      "postings": 807708,
+      "artifact_bytes": 12420290
+    },
+    {
+      "index_id": "bm25-64",
+      "ranker": "bm25",
+      "chunk": 64,
+      "build_ns": 947031000,
+      "units": 19811,
+      "postings": 991922,
+      "artifact_bytes": 15047519
+    },
+    {
+      "index_id": "tfidf-whole",
+      "ranker": "tfidf",
+      "chunk": 0,
+      "build_ns": 735028583,
+      "units": 5183,
+      "postings": 633946,
+      "artifact_bytes": 9940399
+    },
+    {
+      "index_id": "tfidf-128",
+      "ranker": "tfidf",
+      "chunk": 128,
+      "build_ns": 843848417,
+      "units": 11304,
+      "postings": 807708,
+      "artifact_bytes": 12420291
+    },
+    {
+      "index_id": "tfidf-64",
+      "ranker": "tfidf",
+      "chunk": 64,
+      "build_ns": 975203208,
+      "units": 19811,
+      "postings": 991922,
+      "artifact_bytes": 15047520
+    }
+  ],
+  "test_queries": 300,
+  "test_unique_windows": 24,
+  "test_repetitions": 72,
+  "requests_per_window": 128,
+  "test_timed_requests": 221184,
+  "test_timed_unique_queries": 192,
+  "reference_budget_ns": 7139521.0,
+  "upper_factor": 18.328,
+  "bound_rank": 23,
+  "split_counts": {
+    "fit": 500,
+    "calibration": 307,
+    "test": 300
+  },
+  "shared_relevant_documents": {
+    "fit/calibration": 131,
+    "fit/test": 124,
+    "calibration/test": 99
+  },
+  "policies": {
+    "0.5": {
+      "conservative": {
+        "windows": 24,
+        "accepted": 6,
+        "violations": 0,
+        "coverage": 0.25,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7013888888888888,
+        "nonnegative_recall_shortfall": 0.14583333333333334
+      },
+      "fit-fixed": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 3,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.125,
+        "accepted_violation_rate": 0.125,
+        "accepted_recall": 0.79638671875,
+        "nonnegative_recall_shortfall": 0.02685842803030303
+      },
+      "fixed-bm25": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 12,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.5,
+        "accepted_violation_rate": 0.5,
+        "accepted_recall": 0.79638671875,
+        "nonnegative_recall_shortfall": 0.02685842803030303
+      },
+      "oracle": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.8132575757575757,
+        "nonnegative_recall_shortfall": 0
+      },
+      "point": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7135416666666666,
+        "nonnegative_recall_shortfall": 0.125
+      },
+      "random-00": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 1,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.125,
+        "accepted_recall": 0.7838541666666666,
+        "nonnegative_recall_shortfall": 0.0546875
+      },
+      "random-01": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.8072916666666666,
+        "nonnegative_recall_shortfall": 0.03125
+      },
+      "random-02": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.6119791666666666,
+        "nonnegative_recall_shortfall": 0.2265625
+      },
+      "random-03": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 1,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.125,
+        "accepted_recall": 0.7838541666666666,
+        "nonnegative_recall_shortfall": 0.0546875
+      },
+      "random-04": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.8072916666666666,
+        "nonnegative_recall_shortfall": 0.03125
+      },
+      "random-05": {
+        "windows": 24,
+        "accepted": 7,
+        "violations": 0,
+        "coverage": 0.2916666666666667,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7083333333333334,
+        "nonnegative_recall_shortfall": 0.14285714285714285
+      },
+      "random-06": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 1,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.125,
+        "accepted_recall": 0.7838541666666666,
+        "nonnegative_recall_shortfall": 0.0546875
+      },
+      "random-07": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7057291666666666,
+        "nonnegative_recall_shortfall": 0.1328125
+      },
+      "random-08": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7213541666666666,
+        "nonnegative_recall_shortfall": 0.1171875
+      },
+      "random-09": {
+        "windows": 24,
+        "accepted": 7,
+        "violations": 0,
+        "coverage": 0.2916666666666667,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7083333333333334,
+        "nonnegative_recall_shortfall": 0.14285714285714285
+      },
+      "random-10": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 1,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.125,
+        "accepted_recall": 0.7682291666666666,
+        "nonnegative_recall_shortfall": 0.0703125
+      },
+      "random-11": {
+        "windows": 24,
+        "accepted": 7,
+        "violations": 0,
+        "coverage": 0.2916666666666667,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7440476190476191,
+        "nonnegative_recall_shortfall": 0.10714285714285714
+      },
+      "random-12": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 1,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.125,
+        "accepted_recall": 0.7838541666666666,
+        "nonnegative_recall_shortfall": 0.0546875
+      },
+      "random-13": {
+        "windows": 24,
+        "accepted": 7,
+        "violations": 0,
+        "coverage": 0.2916666666666667,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7440476190476191,
+        "nonnegative_recall_shortfall": 0.10714285714285714
+      },
+      "random-14": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7135416666666666,
+        "nonnegative_recall_shortfall": 0.125
+      },
+      "random-15": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7213541666666666,
+        "nonnegative_recall_shortfall": 0.1171875
+      },
+      "random-16": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 1,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.125,
+        "accepted_recall": 0.7838541666666666,
+        "nonnegative_recall_shortfall": 0.0546875
+      },
+      "random-17": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.6119791666666666,
+        "nonnegative_recall_shortfall": 0.2265625
+      },
+      "random-18": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.8072916666666666,
+        "nonnegative_recall_shortfall": 0.03125
+      },
+      "random-19": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7916666666666666,
+        "nonnegative_recall_shortfall": 0.046875
+      },
+      "random-20": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7916666666666666,
+        "nonnegative_recall_shortfall": 0.046875
+      },
+      "random-21": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 1,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.125,
+        "accepted_recall": 0.7838541666666666,
+        "nonnegative_recall_shortfall": 0.0546875
+      },
+      "random-22": {
+        "windows": 24,
+        "accepted": 7,
+        "violations": 0,
+        "coverage": 0.2916666666666667,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7083333333333334,
+        "nonnegative_recall_shortfall": 0.14285714285714285
+      },
+      "random-23": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7213541666666666,
+        "nonnegative_recall_shortfall": 0.1171875
+      },
+      "random-24": {
+        "windows": 24,
+        "accepted": 7,
+        "violations": 0,
+        "coverage": 0.2916666666666667,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.6726190476190477,
+        "nonnegative_recall_shortfall": 0.17857142857142858
+      },
+      "random-25": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 1,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.125,
+        "accepted_recall": 0.7838541666666666,
+        "nonnegative_recall_shortfall": 0.0546875
+      },
+      "random-26": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7213541666666666,
+        "nonnegative_recall_shortfall": 0.1171875
+      },
+      "random-27": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 1,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.125,
+        "accepted_recall": 0.7838541666666666,
+        "nonnegative_recall_shortfall": 0.0546875
+      },
+      "random-28": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7135416666666666,
+        "nonnegative_recall_shortfall": 0.125
+      },
+      "random-29": {
+        "windows": 24,
+        "accepted": 7,
+        "violations": 0,
+        "coverage": 0.2916666666666667,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7083333333333334,
+        "nonnegative_recall_shortfall": 0.14285714285714285
+      },
+      "random-30": {
+        "windows": 24,
+        "accepted": 7,
+        "violations": 0,
+        "coverage": 0.2916666666666667,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7083333333333334,
+        "nonnegative_recall_shortfall": 0.14285714285714285
+      },
+      "random-31": {
+        "windows": 24,
+        "accepted": 8,
+        "violations": 0,
+        "coverage": 0.3333333333333333,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.8072916666666666,
+        "nonnegative_recall_shortfall": 0.03125
+      }
+    },
+    "1": {
+      "conservative": {
+        "windows": 24,
+        "accepted": 6,
+        "violations": 0,
+        "coverage": 0.25,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7013888888888888,
+        "nonnegative_recall_shortfall": 0.14583333333333334
+      },
+      "fit-fixed": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.79638671875,
+        "nonnegative_recall_shortfall": 0.02652994791666667
+      },
+      "fixed-bm25": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 3,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.125,
+        "accepted_violation_rate": 0.125,
+        "accepted_recall": 0.79638671875,
+        "nonnegative_recall_shortfall": 0.02652994791666667
+      },
+      "oracle": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.8229166666666666,
+        "nonnegative_recall_shortfall": 0
+      },
+      "point": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7524857954545454,
+        "nonnegative_recall_shortfall": 0.06468986742424243
+      },
+      "random-00": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7703006628787878,
+        "nonnegative_recall_shortfall": 0.046875
+      },
+      "random-01": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7979403409090909,
+        "nonnegative_recall_shortfall": 0.01923532196969697
+      },
+      "random-02": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 2,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.08333333333333333,
+        "accepted_violation_rate": 0.09090909090909091,
+        "accepted_recall": 0.7428385416666666,
+        "nonnegative_recall_shortfall": 0.07433712121212122
+      },
+      "random-03": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7703006628787878,
+        "nonnegative_recall_shortfall": 0.046875
+      },
+      "random-04": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7979403409090909,
+        "nonnegative_recall_shortfall": 0.01923532196969697
+      },
+      "random-05": {
+        "windows": 24,
+        "accepted": 14,
+        "violations": 0,
+        "coverage": 0.5833333333333334,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.6871279761904762,
+        "nonnegative_recall_shortfall": 0.1289248511904762
+      },
+      "random-06": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 1,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.045454545454545456,
+        "accepted_recall": 0.8011245265151515,
+        "nonnegative_recall_shortfall": 0.016051136363636365
+      },
+      "random-07": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 1,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.045454545454545456,
+        "accepted_recall": 0.7513612689393939,
+        "nonnegative_recall_shortfall": 0.06581439393939394
+      },
+      "random-08": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7036576704545454,
+        "nonnegative_recall_shortfall": 0.11351799242424243
+      },
+      "random-09": {
+        "windows": 24,
+        "accepted": 14,
+        "violations": 1,
+        "coverage": 0.5833333333333334,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.07142857142857142,
+        "accepted_recall": 0.7047247023809524,
+        "nonnegative_recall_shortfall": 0.111328125
+      },
+      "random-10": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7646188446969697,
+        "nonnegative_recall_shortfall": 0.052556818181818184
+      },
+      "random-11": {
+        "windows": 24,
+        "accepted": 14,
+        "violations": 1,
+        "coverage": 0.5833333333333334,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.07142857142857142,
+        "accepted_recall": 0.7181175595238095,
+        "nonnegative_recall_shortfall": 0.09793526785714286
+      },
+      "random-12": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7703006628787878,
+        "nonnegative_recall_shortfall": 0.046875
+      },
+      "random-13": {
+        "windows": 24,
+        "accepted": 10,
+        "violations": 0,
+        "coverage": 0.4166666666666667,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.74375,
+        "nonnegative_recall_shortfall": 0.09375
+      },
+      "random-14": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7524857954545454,
+        "nonnegative_recall_shortfall": 0.06468986742424243
+      },
+      "random-15": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7036576704545454,
+        "nonnegative_recall_shortfall": 0.11351799242424243
+      },
+      "random-16": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7703006628787878,
+        "nonnegative_recall_shortfall": 0.046875
+      },
+      "random-17": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 1,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.045454545454545456,
+        "accepted_recall": 0.6694483901515151,
+        "nonnegative_recall_shortfall": 0.14772727272727273
+      },
+      "random-18": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7979403409090909,
+        "nonnegative_recall_shortfall": 0.01923532196969697
+      },
+      "random-19": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7922585227272727,
+        "nonnegative_recall_shortfall": 0.024917140151515152
+      },
+      "random-20": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7922585227272727,
+        "nonnegative_recall_shortfall": 0.024917140151515152
+      },
+      "random-21": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7703006628787878,
+        "nonnegative_recall_shortfall": 0.046875
+      },
+      "random-22": {
+        "windows": 24,
+        "accepted": 14,
+        "violations": 1,
+        "coverage": 0.5833333333333334,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.07142857142857142,
+        "accepted_recall": 0.7047247023809524,
+        "nonnegative_recall_shortfall": 0.111328125
+      },
+      "random-23": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 1,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.045454545454545456,
+        "accepted_recall": 0.7532552083333334,
+        "nonnegative_recall_shortfall": 0.06392045454545454
+      },
+      "random-24": {
+        "windows": 24,
+        "accepted": 14,
+        "violations": 1,
+        "coverage": 0.5833333333333334,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.07142857142857142,
+        "accepted_recall": 0.6571800595238095,
+        "nonnegative_recall_shortfall": 0.15887276785714285
+      },
+      "random-25": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7703006628787878,
+        "nonnegative_recall_shortfall": 0.046875
+      },
+      "random-26": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7120620265151515,
+        "nonnegative_recall_shortfall": 0.10511363636363637
+      },
+      "random-27": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 1,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.045454545454545456,
+        "accepted_recall": 0.8011245265151515,
+        "nonnegative_recall_shortfall": 0.016051136363636365
+      },
+      "random-28": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7524857954545454,
+        "nonnegative_recall_shortfall": 0.06468986742424243
+      },
+      "random-29": {
+        "windows": 24,
+        "accepted": 14,
+        "violations": 1,
+        "coverage": 0.5833333333333334,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.07142857142857142,
+        "accepted_recall": 0.7263764880952381,
+        "nonnegative_recall_shortfall": 0.0896763392857143
+      },
+      "random-30": {
+        "windows": 24,
+        "accepted": 14,
+        "violations": 0,
+        "coverage": 0.5833333333333334,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.6871279761904762,
+        "nonnegative_recall_shortfall": 0.1289248511904762
+      },
+      "random-31": {
+        "windows": 24,
+        "accepted": 22,
+        "violations": 0,
+        "coverage": 0.9166666666666666,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7979403409090909,
+        "nonnegative_recall_shortfall": 0.01923532196969697
+      }
+    },
+    "2": {
+      "conservative": {
+        "windows": 24,
+        "accepted": 6,
+        "violations": 0,
+        "coverage": 0.25,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7013888888888888,
+        "nonnegative_recall_shortfall": 0.14583333333333334
+      },
+      "fit-fixed": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.79638671875,
+        "nonnegative_recall_shortfall": 0.026855468750000003
+      },
+      "fixed-bm25": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 1,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.041666666666666664,
+        "accepted_recall": 0.79638671875,
+        "nonnegative_recall_shortfall": 0.026855468750000003
+      },
+      "oracle": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.8232421875,
+        "nonnegative_recall_shortfall": 0
+      },
+      "point": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7335611979166666,
+        "nonnegative_recall_shortfall": 0.08968098958333333
+      },
+      "random-00": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7791341145833334,
+        "nonnegative_recall_shortfall": 0.044108072916666664
+      },
+      "random-01": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 1,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.041666666666666664,
+        "accepted_recall": 0.7257486979166666,
+        "nonnegative_recall_shortfall": 0.09749348958333334
+      },
+      "random-02": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 1,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.041666666666666664,
+        "accepted_recall": 0.79638671875,
+        "nonnegative_recall_shortfall": 0.026855468750000003
+      },
+      "random-03": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 1,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.041666666666666664,
+        "accepted_recall": 0.7360026041666666,
+        "nonnegative_recall_shortfall": 0.08723958333333333
+      },
+      "random-04": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.79638671875,
+        "nonnegative_recall_shortfall": 0.026855468750000003
+      },
+      "random-05": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7335611979166666,
+        "nonnegative_recall_shortfall": 0.08968098958333333
+      },
+      "random-06": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 2,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.08333333333333333,
+        "accepted_violation_rate": 0.08333333333333333,
+        "accepted_recall": 0.7257486979166666,
+        "nonnegative_recall_shortfall": 0.09749348958333334
+      },
+      "random-07": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 1,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.041666666666666664,
+        "accepted_recall": 0.79638671875,
+        "nonnegative_recall_shortfall": 0.026855468750000003
+      },
+      "random-08": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7390950520833334,
+        "nonnegative_recall_shortfall": 0.08414713541666667
+      },
+      "random-09": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7335611979166666,
+        "nonnegative_recall_shortfall": 0.08968098958333333
+      },
+      "random-10": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 1,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.041666666666666664,
+        "accepted_recall": 0.7333984375,
+        "nonnegative_recall_shortfall": 0.08984375
+      },
+      "random-11": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 2,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.08333333333333333,
+        "accepted_violation_rate": 0.08333333333333333,
+        "accepted_recall": 0.7333984375,
+        "nonnegative_recall_shortfall": 0.08984375
+      },
+      "random-12": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.77978515625,
+        "nonnegative_recall_shortfall": 0.04345703125
+      },
+      "random-13": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7390950520833334,
+        "nonnegative_recall_shortfall": 0.08414713541666667
+      },
+      "random-14": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7335611979166666,
+        "nonnegative_recall_shortfall": 0.08968098958333333
+      },
+      "random-15": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7390950520833334,
+        "nonnegative_recall_shortfall": 0.08414713541666667
+      },
+      "random-16": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.77880859375,
+        "nonnegative_recall_shortfall": 0.04443359375
+      },
+      "random-17": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.6700846354166666,
+        "nonnegative_recall_shortfall": 0.15315755208333334
+      },
+      "random-18": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.79638671875,
+        "nonnegative_recall_shortfall": 0.026855468750000003
+      },
+      "random-19": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7911783854166666,
+        "nonnegative_recall_shortfall": 0.032063802083333336
+      },
+      "random-20": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7911783854166666,
+        "nonnegative_recall_shortfall": 0.032063802083333336
+      },
+      "random-21": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7791341145833334,
+        "nonnegative_recall_shortfall": 0.044108072916666664
+      },
+      "random-22": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7335611979166666,
+        "nonnegative_recall_shortfall": 0.08968098958333333
+      },
+      "random-23": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 2,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.08333333333333333,
+        "accepted_violation_rate": 0.08333333333333333,
+        "accepted_recall": 0.7205403645833334,
+        "nonnegative_recall_shortfall": 0.10270182291666667
+      },
+      "random-24": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 1,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.041666666666666664,
+        "accepted_recall": 0.6979166666666666,
+        "nonnegative_recall_shortfall": 0.12532552083333334
+      },
+      "random-25": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 1,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.041666666666666664,
+        "accepted_recall": 0.7814127604166666,
+        "nonnegative_recall_shortfall": 0.041829427083333336
+      },
+      "random-26": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 1,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.041666666666666664,
+        "accepted_recall": 0.7242838541666666,
+        "nonnegative_recall_shortfall": 0.09895833333333333
+      },
+      "random-27": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 1,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.041666666666666664,
+        "accepted_violation_rate": 0.041666666666666664,
+        "accepted_recall": 0.79638671875,
+        "nonnegative_recall_shortfall": 0.026855468750000003
+      },
+      "random-28": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7335611979166666,
+        "nonnegative_recall_shortfall": 0.08968098958333333
+      },
+      "random-29": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7335611979166666,
+        "nonnegative_recall_shortfall": 0.08968098958333333
+      },
+      "random-30": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.7335611979166666,
+        "nonnegative_recall_shortfall": 0.08968098958333333
+      },
+      "random-31": {
+        "windows": 24,
+        "accepted": 24,
+        "violations": 0,
+        "coverage": 1.0,
+        "unconditional_violation_rate": 0.0,
+        "accepted_violation_rate": 0.0,
+        "accepted_recall": 0.79638671875,
+        "nonnegative_recall_shortfall": 0.026855468750000003
+      }
+    }
+  },
+  "dependent_repeat_sensitivity_at_reference_budget": {
+    "fixed-bm25": {
+      "accepted_repetitions": 72,
+      "over_budget_repetitions": 15,
+      "unique_windows_with_any_over_budget_repeat": 10
+    },
+    "fit-fixed": {
+      "accepted_repetitions": 72,
+      "over_budget_repetitions": 1,
+      "unique_windows_with_any_over_budget_repeat": 1
+    },
+    "point": {
+      "accepted_repetitions": 66,
+      "over_budget_repetitions": 1,
+      "unique_windows_with_any_over_budget_repeat": 1
+    },
+    "conservative": {
+      "accepted_repetitions": 18,
+      "over_budget_repetitions": 0,
+      "unique_windows_with_any_over_budget_repeat": 0
+    },
+    "oracle": {
+      "accepted_repetitions": 72,
+      "over_budget_repetitions": 3,
+      "unique_windows_with_any_over_budget_repeat": 3
+    }
+  },
+  "primary": {
+    "positive": false,
+    "criteria": {
+      "violation_reduction": false,
+      "coverage": false,
+      "joint_recall": true
+    },
+    "violation_reduction": 0.0,
+    "joint_windows": 6,
+    "joint_recall_delta": 0.0
+  },
+  "prediction_error": {
+    "median_signed_relative": 1.0283320501660071,
+    "median_absolute_relative": 1.0283320501660071,
+    "underpredicted_design_windows": 126,
+    "upper_exceeded_design_windows": 0
+  },
+  "machine": {
+    "python": "3.14.7",
+    "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M4 Pro",
+    "background_workload": "Concurrent native browser QA, Git/network and document activity on the same Mac; no dedicated-core, thermal or frequency isolation. These are local instrumented timings, not an isolated or hardware-general benchmark."
+  }
+}

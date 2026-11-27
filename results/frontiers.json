@@ -1,0 +1,96 @@
+{
+  "test-01-streaming": [
+    "bm25-whole-k10-lru128",
+    "tfidf-whole-k5-lru128",
+    "tfidf-whole-k10-lru128"
+  ],
+  "test-01-recurring": [
+    "bm25-whole-k10-lru128"
+  ],
+  "test-01-rotating": [
+    "bm25-whole-k10-lru128"
+  ],
+  "test-01-long-tail": [
+    "bm25-whole-k10-lru128",
+    "tfidf-whole-k5-lru128"
+  ],
+  "test-02-streaming": [
+    "tfidf-whole-k5-lru128",
+    "tfidf-whole-k10-lru128"
+  ],
+  "test-02-recurring": [
+    "tfidf-whole-k10-lru128"
+  ],
+  "test-02-rotating": [
+    "tfidf-whole-k5-lru128",
+    "tfidf-whole-k10-lru128"
+  ],
+  "test-02-long-tail": [
+    "bm25-whole-k10-lru128",
+    "tfidf-whole-k5-lru128",
+    "tfidf-whole-k10-lru128"
+  ],
+  "test-03-streaming": [
+    "bm25-whole-k5-off",
+    "tfidf-whole-k5-off",
+    "tfidf-128-k10-lru128"
+  ],
+  "test-03-recurring": [
+    "tfidf-whole-k5-lru128"
+  ],
+  "test-03-rotating": [
+    "tfidf-whole-k10-lru128"
+  ],
+  "test-03-long-tail": [
+    "tfidf-whole-k10-lru128",
+    "tfidf-128-k10-lru128"
+  ],
+  "test-04-streaming": [
+    "bm25-whole-k5-lru128",
+    "bm25-whole-k10-lru128",
+    "tfidf-whole-k5-lru128",
+    "tfidf-whole-k10-lru128"
+  ],
+  "test-04-recurring": [
+    "bm25-whole-k5-lru128"
+  ],
+  "test-04-rotating": [
+    "tfidf-whole-k10-lru128"
+  ],
+  "test-04-long-tail": [
+    "bm25-whole-k10-lru128",
+    "tfidf-whole-k5-lru128",
+    "tfidf-whole-k10-lru128"
+  ],
+  "test-05-streaming": [
+    "tfidf-whole-k5-lru128",
+    "tfidf-whole-k10-lru128",
+    "tfidf-128-k10-lru128"
+  ],
+  "test-05-recurring": [
+    "bm25-whole-k10-lru128",
+    "tfidf-whole-k5-lru128"
+  ],
+  "test-05-rotating": [
+    "bm25-whole-k10-lru128"
+  ],
+  "test-05-long-tail": [
+    "bm25-whole-k10-lru128",
+    "bm25-64-k10-lru128",
+    "tfidf-whole-k5-off"
+  ],
+  "test-06-streaming": [
+    "bm25-whole-k10-lru128",
+    "tfidf-whole-k10-lru128"
+  ],
+  "test-06-recurring": [
+    "bm25-whole-k10-lru128"
+  ],
+  "test-06-rotating": [
+    "bm25-whole-k5-lru128"
+  ],
+  "test-06-long-tail": [
+    "bm25-whole-k5-lru128",
+    "bm25-whole-k10-lru128"
+  ]
+}

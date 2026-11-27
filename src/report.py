@@ -42,6 +42,16 @@ def main():
     criteria = {"violation_reduction": reduction >= .1, "coverage": u["coverage"] >= .8,
                 "joint_recall": delta is not None and delta >= -.02}
     relative_errors = [(row["predicted_p95_ns"] - row["actual_p95_ns"]) / row["actual_p95_ns"] for row in points]
+    repeats = defaultdict(list)
+    for row in map(json.loads, (ROOT / "results/test-replays.jsonl").read_text().splitlines()):
+        repeats[row["window_id"], row["design_id"]].append(sorted(row["nanoseconds"])[121])
+    repeat_sensitivity = {}
+    for policy in ("fixed-bm25", "fit-fixed", "point", "conservative", "oracle"):
+        accepted = [row for row in main_rows if row["policy"] == policy and row["accepted"]]
+        repeat_sensitivity[policy] = {
+            "accepted_repetitions": len(accepted) * 3,
+            "over_budget_repetitions": sum(value > row["budget_ns"] for row in accepted for value in repeats[row["window_id"], row["design_id"]]),
+            "unique_windows_with_any_over_budget_repeat": sum(any(value > row["budget_ns"] for value in repeats[row["window_id"], row["design_id"]]) for row in accepted)}
     split_qrels = {}
     import csv
     qrels = defaultdict(set)
@@ -61,13 +71,15 @@ def main():
                "reference_budget_ns": fitted["reference_budget_ns"], "upper_factor": fitted["upper_factor"],
                "bound_rank": fitted["bound_rank"], "split_counts": {k: len(v) for k, v in fitted["splits"].items()},
                "shared_relevant_documents": overlaps, "policies": summaries,
+               "dependent_repeat_sensitivity_at_reference_budget": repeat_sensitivity,
                "primary": {"positive": all(criteria.values()), "criteria": criteria, "violation_reduction": reduction,
                            "joint_windows": len(joint), "joint_recall_delta": delta},
                "prediction_error": {"median_signed_relative": statistics.median(relative_errors),
                                     "median_absolute_relative": statistics.median(abs(value) for value in relative_errors),
                                     "underpredicted_design_windows": sum(value < 0 for value in relative_errors),
                                     "upper_exceeded_design_windows": sum(row["actual_p95_ns"] > row["predicted_p95_ns"] * fitted["upper_factor"] for row in points)},
-               "machine": {key: fitted[key] for key in ("python", "platform", "cpu")}}
+               "machine": {**{key: fitted[key] for key in ("python", "platform", "cpu")},
+                           "background_workload": "Concurrent native browser QA, Git/network and document activity on the same Mac; no dedicated-core, thermal or frequency isolation. These are local instrumented timings, not an isolated or hardware-general benchmark."}}
     (ROOT / "results/summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps({"primary": summary["primary"], "point": p, "upper": u,
                       "budget_ms": fitted["reference_budget_ns"] / 1e6, "multiplier": fitted["upper_factor"]}, indent=2))
