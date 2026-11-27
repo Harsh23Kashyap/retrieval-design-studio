@@ -1,6 +1,7 @@
 source/
 data/
 results/private/
+results/private-*.log
 results/completion-fragment.json
 website/qa/
 website/node_modules/

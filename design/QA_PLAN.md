@@ -1,0 +1,24 @@
+# Native browser review matrix
+
+Actual-result page and full-document audit fixture will be built after held-out validation. This is a plan, not evidence of a pass. The root agent owns supported CUA because this lane's deferred browser surface disappeared; no headless or shell-controlled browser substitute is used.
+
+Use the actual page for screenshots and component review. Use `/qa/audited.html` only for the full-document axe scan; the fixture adds a same-origin axe 4.10.3 script, named development region and animation-off audit style. Press **Run full-document axe audit**, then read `#audit-output`. There are no intentional app-element exclusions. `#runtime-errors` records uncaught errors on the fixture. All `website/qa/` content is ignored and excluded from publication.
+
+| Area | Controls / required observations |
+| --- | --- |
+| Overall layout | Native 1440px, 768px and 390px widths; wait for self-hosted fonts and real result loading. At 390px set toolbar text scale to 200%. Document width must equal viewport; table scrolling stays inside its named region. Inspect opening, studio, request trace, findings and method/footer screenshots. |
+| Navigation | Try the studio, Findings, Method & source anchors; repository/paper source links. No missing section or clipped sticky/floating tool. Keyboard skip link reaches the studio heading. |
+| Motion | Motion on/off; original exploded-layer SVG Replay; trace Play/Pause/replay/end. Finite animations; reduced-motion mode leaves static information and manual request controls available. |
+| Workloads | Four `name=pattern` native radio labels: Streaming, Recurring, Rotating, Long tail. Six `name=cohort` radios 1–6. Selection/plot/table/request data must change to the corresponding saved window. |
+| Policy and budget | `name=policy`: Point estimate / Upper estimate. Continuous `#budget` plus 0.5×, 1× and 2× frozen-point buttons. Forecast, accepted/declined state, actual budget comparison and plot budget line must stay coherent. For infeasible state choose Streaming at minimum budget; restore Recurring/1×. |
+| Measured design data | Show/Hide data table; 24 rows with actual/forecast/recall/frontier and Inspect buttons. Table region supports keyboard horizontal scrolling at high text scale. Clicking chart points has an equivalent native composition/table route. |
+| Composition | Ranker: 2 choices; unit: 3 choices; depth: 2 choices; cache: 2 choices. Every family changes highlighted/inspected design while preserving selector decision. Inspect selected design restores the selector path. |
+| Request trace | Repeat 1/2/3; `#request-index` slider with keyboard arrows/Home/End. Readout queryID, request index, cache hit/miss, and units match actual record. Visual/logarithmic scale explained. Repeated workload query sequence stays identical across three repeats. |
+| Application output | Copy design (clipboard or clear fallback); Save JSON local download. Export includes source, budget, selected/declined status, design and measured evidence. Declined alternatives must not be labeled accepted. |
+| Disclosure | Four native details open/close. No misleading full-Cosine reproduction, cloud-price/speedup or latency-safety guarantee. Study criteria and all negative outcomes stay visible. |
+| Recovery | Temporarily rename local `website/data.json`, reload actual page, observe Retry results, restore file and retry. For trace recovery temporarily rename one known trace file and switch to that window; restore then Retry timing file. No hosted file mutation for this test. |
+| Page tools | Font minus/plus/reset; draggable toolbar, visible 44px icons. Pencil opens complete WYSIWYG toolbar. Source dialog Content/Styles, correct long app stylesheet via `ui-page-styles`, Apply then Cancel restoration. At 390px/200% Back and Apply remain in bounds. Editor Cancel must restore controls and app listeners; switch pattern after cancel. Spot-check formatting/color/font/heading/badge/border and clean HTML download. |
+| Accessibility | Keyboard native radio/range/table/details/focus order; name/role/value/announcements. Full-document axe scan default and390px / 200%, plus open source dialog if supported. SVGs have HTML/table equivalents. Any manual contrast checks and untested spoken VoiceOver/NVDA coverage are recorded honestly. |
+| Hosted performance | After approved publication, official PageSpeed mobile and desktop, exact tested revision/date, FCP/LCP/TBT/CLS/SI and opportunities. NoCrUX is not a failed lab run. Recheck actual final hosted assets/CI and a clean worktree. |
+
+Protocol-specific checks: the primary summary always remains the frozen 1× comparison over 24 unique windows, regardless of descriptive app controls. An upper forecast and an actual within-budget result are separate facts. The trace describes saved local in-process measurements, not a live server benchmark. All six indexes were resident; only each candidate result cache starts empty.

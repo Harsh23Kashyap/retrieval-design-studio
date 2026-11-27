@@ -1,0 +1,12 @@
+Font: Bricolage Grotesque
+Designer: Mathieu Triay
+Licence: SIL Open Font License 1.1 (ofl/)
+Licence files: OFL.txt
+Source: https://fonts.google.com/specimen/Bricolage+Grotesque
+CSS2 request: https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap
+Retrieved: 2026-11-27 (UTC) by fonts.py (/ui skill)
+Files:
+  bricolage-grotesque-normal-200-800-75-100-latin.woff2  (normal 200 800, latin)
+  OFL.txt  (licence)
+
+Licence reminder: keep the licence file with the fonts; do not sell the fonts on their own.

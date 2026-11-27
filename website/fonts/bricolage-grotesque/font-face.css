@@ -1,0 +1,16 @@
+/* Bricolage Grotesque by Mathieu Triay
+   Licence: SIL Open Font License 1.1, see OFL.txt in this folder
+   Source: Google Fonts, github.com/google/fonts/tree/main/ofl/bricolagegrotesque (woff2 from the CSS2 API, subsets: latin)
+   Use: font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+   Tailwind v4: @theme { --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; }  (or --font-sans / --font-serif)
+*/
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./bricolage-grotesque-normal-200-800-75-100-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

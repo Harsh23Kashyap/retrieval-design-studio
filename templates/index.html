@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbf9fa" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/manrope/manrope-normal-200-800-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/bricolage-grotesque/bricolage-grotesque-normal-200-800-75-100-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta
+      name="description"
+      content="A measured retrieval design study: 24 real SciFact configurations, a latency constraint, and an honest look at conservative selection."
+    />
+    <meta
+      property="og:title"
+      content="Retrieval Design Studio — Harsh Kashyap"
+    />
+    <meta
+      property="og:description"
+      content="Compose a retrieval path. Move the budget. Inspect the measured tradeoff."
+    />
+    <meta property="og:type" content="website" />
+    <title>Retrieval Design Studio · Harsh Kashyap</title>
+    <style id="ui-page-styles">
+      {{CSS}}
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#studio-title">Skip to the design studio</a>
+    <main id="ui-content">
+      <div class="wrap">
+        <header class="masthead">
+          <a
+            class="brand"
+            href="#top"
+            aria-label="Retrieval Design Studio, top of page"
+          >
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path
+                d="m3 10 13-7 13 7-13 7zM3 17l13 7 13-7M3 24l13 7 13-7"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+            </svg>
+            Retrieval Design Studio
+          </a>
+          <nav aria-label="Main navigation">
+            <a href="#studio">Try the studio</a><a href="#findings">Findings</a
+            ><a href="#method">Method & source</a><a href="{{REPO}}">GitHub ↗</a
+            ><button id="motion-toggle" type="button" aria-pressed="true">
+              Motion: on
+            </button>
+          </nav>
+        </header>
+        <section class="hero" id="top" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="byline">
+              Built by Harsh Kashyap · a study of self-designing retrieval
+            </p>
+            <h1 id="page-title">Build the right retrieval path.</h1>
+            <p class="lead">
+              24 measured designs. One local machine. Move the latency budget
+              and inspect the tradeoff.
+            </p>
+            <div class="hero-actions">
+              <a class="primary" href="#studio">Choose a design</a
+              ><a href="https://www.vldb.org/pvldb/vol15/p112-chatterjee.pdf"
+                >The Cosine paper ↗</a
+              >
+            </div>
+          </div>
+          <div class="rack-stage" id="rack-stage">
+            <div class="stage-top">
+              <span>Two rankers × three units × two depths × two caches</span
+              ><button id="rack-replay" type="button">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  aria-hidden="true"
+                >
+                  <path d="M4 10a8 8 0 1 1 2 8M4 4v6h6" /></svg
+                >Replay
+              </button>
+            </div>
+            <figure>
+              <svg class="drafting" viewBox="0 0 540 390" aria-hidden="true">
+                <g fill="none" stroke="#d6cbd0" stroke-width="1">
+                  <path
+                    d="M25 270 275 140 515 265 265 395ZM25 235l250-130 240 125M25 200 275 70l240 125"
+                  />
+                  <path
+                    d="M65 250 305 375M115 224 355 349M165 198 405 323M215 172 455 297M65 290 315 160M115 316 365 186M165 342 415 212M215 368 465 238"
+                  />
+                </g>
+                <path d="M270 34v293" stroke="#93818a" stroke-dasharray="4 8" />
+                <g class="rack-node" style="--i:3">
+                  <path
+                    d="m112 282 158-81 158 81-158 81z"
+                    fill="#d8cdd2"
+                    stroke="#93818a"
+                  />
+                  <path
+                    d="m112 282 158 81 158-81v18l-158 81-158-81z"
+                    fill="#e9e1e5"
+                    stroke="#93818a"
+                  />
+                  <path
+                    d="m174 280 96-49 96 49-96 49z"
+                    fill="#fbf9fa"
+                    stroke="#93818a"
+                  />
+                  <text
+                    x="270"
+                    y="288"
+                    text-anchor="middle"
+                    fill="#362a30"
+                    style="font-size:calc(20px * var(--font-scale));font-family:Manrope,sans-serif"
+                  >
+                    Results
+                  </text>
+                </g>
+                <g class="rack-node" style="--i:2">
+                  <path
+                    d="m112 212 158-81 158 81-158 81z"
+                    fill="#e9d3dc"
+                    stroke="#84243d"
+                  />
+                  <path
+                    d="m112 212 158 81 158-81v14l-158 81-158-81z"
+                    fill="#d5b6c2"
+                    stroke="#84243d"
+                  />
+                  <path
+                    d="m176 210 94-48 94 48-94 48z"
+                    fill="#fbf9fa"
+                    stroke="#84243d"
+                  />
+                  <text
+                    x="270"
+                    y="218"
+                    text-anchor="middle"
+                    fill="#84243d"
+                    style="font-size:calc(20px * var(--font-scale));font-family:Manrope,sans-serif"
+                  >
+                    Cache
+                  </text>
+                </g>
+                <g class="rack-node" style="--i:1">
+                  <path
+                    d="m112 142 158-81 158 81-158 81z"
+                    fill="#f2ecef"
+                    stroke="#93818a"
+                  />
+                  <path
+                    d="m112 142 158 81 158-81v14l-158 81-158-81z"
+                    fill="#e4dbe0"
+                    stroke="#93818a"
+                  />
+                  <path
+                    d="m171 140 99-50 99 50-99 50z"
+                    fill="#fbf9fa"
+                    stroke="#93818a"
+                  />
+                  <text
+                    x="270"
+                    y="148"
+                    text-anchor="middle"
+                    fill="#362a30"
+                    style="font-size:calc(20px * var(--font-scale));font-family:Manrope,sans-serif"
+                  >
+                    Units
+                  </text>
+                </g>
+                <g class="rack-node" style="--i:0">
+                  <path
+                    d="m112 72 158-61 158 61-158 61z"
+                    fill="#fbf9fa"
+                    stroke="#362a30"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="m112 72 158 61 158-61v14l-158 61-158-61z"
+                    fill="#ece4e8"
+                    stroke="#362a30"
+                    stroke-width="1.5"
+                  />
+                  <text
+                    x="270"
+                    y="79"
+                    text-anchor="middle"
+                    fill="#362a30"
+                    style="font-size:calc(20px * var(--font-scale));font-family:Manrope,sans-serif"
+                  >
+                    Ranker
+                  </text>
+                </g>
+                <circle
+                  class="signal"
+                  cx="270"
+                  cy="100"
+                  r="5"
+                  fill="#84243d"
+                  opacity="0"
+                />
+              </svg>
+              <figcaption class="caption">
+                A small grammar, not a single default: rank, split, retrieve and
+                reuse. Every combination below was actually measured.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <aside class="study-note" aria-label="Study finding">
+          <p class="finding">{{FINDING_SHORT}}</p>
+          <p class="caption">
+            {{FINDING_CONTEXT}} A new retrieval application of Cosine’s
+            design-space ideas; the cloud storage engine and its reported
+            speedups are outside this study.
+          </p>
+        </aside>
+      </div>
+
+      <section class="studio" id="studio" aria-labelledby="studio-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 id="studio-title" tabindex="-1">Move the constraint.</h2>
+              <p>
+                Pick a recorded workload. Compare the selector’s forecast with
+                what the chosen design actually took.
+              </p>
+            </div>
+            <p class="caption">
+              Saved local measurements, replayed in your browser. This page does
+              not run a new benchmark.
+            </p>
+          </div>
+          <div id="load-state" class="load-state" role="status">
+            <strong>Loading the measured design space…</strong>
+            <p>Local result files are small; no account or model is needed.</p>
+          </div>
+          <div id="studio-app" hidden>
+            <div class="studio-controls">
+              <fieldset>
+                <legend>Request pattern</legend>
+                <div class="choices" id="pattern-options">
+                  {{PATTERN_OPTIONS}}
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Query cohort</legend>
+                <div class="choices cohort-choices" id="cohort-options">
+                  {{COHORT_OPTIONS}}
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Selection rule</legend>
+                <div class="choices" id="policy-options">
+                  <label
+                    ><input
+                      type="radio"
+                      name="policy"
+                      value="point"
+                      checked
+                    /><span>Point estimate</span></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="policy"
+                      value="conservative"
+                    /><span>Upper estimate</span></label
+                  >
+                </div>
+              </fieldset>
+              <div style="grid-column:1 / -1">
+                <div class="budget-row">
+                  <label for="budget" class="field-label"
+                    >Latency budget · per-window p95</label
+                  ><output
+                    class="budget-value"
+                    for="budget"
+                    id="budget-value"
+                    aria-live="off"
+                  ></output>
+                </div>
+                <input
+                  id="budget"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="66"
+                  aria-describedby="budget-help"
+                />
+                <div class="budget-row">
+                  <span class="caption" id="budget-help"
+                    >Descriptive replay; the study froze three operating
+                    points.</span
+                  >
+                  <div class="budget-buttons">
+                    <button
+                      type="button"
+                      data-budget="0.5"
+                      aria-pressed="false"
+                    >
+                      0.5×</button
+                    ><button type="button" data-budget="1" aria-pressed="true">
+                      1× study budget</button
+                    ><button type="button" data-budget="2" aria-pressed="false">
+                      2×
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="workbench">
+              <div class="plot-panel">
+                <div class="plot-top">
+                  <h3>Measured design frontier</h3>
+                  <button
+                    id="table-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="design-table-wrap"
+                  >
+                    Show data table
+                  </button>
+                </div>
+                <p class="axis-title">
+                  Recall of relevant documents · higher is better
+                </p>
+                <div class="chart-wrap">
+                  <div class="plot" id="frontier-plot">
+                    <svg
+                      id="frontier-svg"
+                      viewBox="0 0 1000 1000"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    ></svg
+                    ><span class="y-label" style="bottom:0">0%</span
+                    ><span class="y-label" style="bottom:50%">50%</span
+                    ><span class="y-label" style="bottom:100%">100%</span>
+                    <div class="budget-marker" id="budget-marker">
+                      <span>Budget</span>
+                    </div>
+                    <span class="x-label" id="x-low" style="left:0"></span
+                    ><span class="x-label" id="x-mid" style="left:50%"></span
+                    ><span class="x-label" id="x-high" style="left:100%"></span>
+                  </div>
+                </div>
+                <p class="axis-title">
+                  Measured p95 latency · logarithmic scale · further left is
+                  faster
+                </p>
+                <div class="plot-legend">
+                  <span><i class="dot" aria-hidden="true"></i>Cache off</span
+                  ><span
+                    ><i class="dot hollow" aria-hidden="true"></i>LRU
+                    cache</span
+                  ><span
+                    ><i class="dot accent" aria-hidden="true"></i>Inspected
+                    design</span
+                  >
+                </div>
+                <p id="frontier-description" class="caption"></p>
+              </div>
+              <section
+                class="selection-panel"
+                aria-labelledby="selection-title"
+              >
+                <div
+                  class="selection-status"
+                  id="selection-status"
+                  role="status"
+                ></div>
+                <h3 id="selection-title"></h3>
+                <p class="caption" id="selection-explainer"></p>
+                <div class="selected-stack" id="selection-stack"></div>
+                <div class="prediction-pair">
+                  <div>
+                    <strong id="forecast-number"></strong
+                    ><small id="forecast-label">Forecast p95</small>
+                  </div>
+                  <div>
+                    <strong id="measured-number"></strong
+                    ><small>Measured p95 · median of three repeats</small>
+                  </div>
+                  <div>
+                    <strong id="recall-number"></strong
+                    ><small>Realized request-weighted recall</small>
+                  </div>
+                  <div>
+                    <strong id="bound-number"></strong
+                    ><small
+                      >Calibration multiplier · shared across designs</small
+                    >
+                  </div>
+                </div>
+                <p class="verdict" id="selection-verdict"></p>
+                <div class="export-row">
+                  <button id="copy-design" type="button">Copy design</button
+                  ><button id="export-design" type="button">Save JSON ↓</button>
+                </div>
+              </section>
+            </div>
+            <div
+              id="design-table-wrap"
+              class="table-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Measured designs table"
+              hidden
+            >
+              <table>
+                <caption id="design-table-caption"></caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Design</th>
+                    <th scope="col">Forecast p95</th>
+                    <th scope="col">Measured p95</th>
+                    <th scope="col">Recall</th>
+                    <th scope="col">Frontier</th>
+                    <th scope="col">Inspect</th>
+                  </tr>
+                </thead>
+                <tbody id="design-table-body"></tbody>
+              </table>
+            </div>
+            <div class="inspect-head">
+              <div>
+                <h3>Compose your own path</h3>
+                <p class="caption">
+                  Inspect any of the 24 measured combinations. This leaves the
+                  selector’s decision visible above.
+                </p>
+              </div>
+              <button id="inspect-selected" type="button">
+                Inspect selected design
+              </button>
+            </div>
+            <div class="design-controls">{{DESIGN_CONTROLS}}</div>
+            <p
+              id="inspected-note"
+              class="inspected-note"
+              aria-live="polite"
+            ></p>
+            <div class="request-section">
+              <div class="request-head">
+                <div>
+                  <h3>A window, request by request</h3>
+                  <p class="caption">
+                    The exact same sequence was repeated three times, each from
+                    a cold cache.
+                  </p>
+                </div>
+                <div class="request-tools">
+                  <fieldset>
+                    <legend class="sr-only">Measurement repeat</legend>
+                    <div class="choices" id="repeat-options">
+                      {{REPEAT_OPTIONS}}
+                    </div>
+                  </fieldset>
+                  <button id="trace-play" type="button" aria-pressed="false">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      aria-hidden="true"
+                    >
+                      <path d="m8 5 11 7-11 7z" /></svg
+                    ><span>Play trace</span>
+                  </button>
+                </div>
+              </div>
+              <div class="request-plot" id="request-plot">
+                <svg
+                  id="request-svg"
+                  viewBox="0 0 1000 150"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                ></svg>
+                <div class="playhead" id="playhead"></div>
+                <label for="request-index" class="sr-only"
+                  >Inspect request in the recorded window</label
+                ><input
+                  id="request-index"
+                  type="range"
+                  min="0"
+                  max="127"
+                  value="0"
+                />
+              </div>
+              <div class="request-scale">
+                <span>Request 1</span><span>128</span>
+              </div>
+              <div
+                class="request-readout"
+                id="request-readout"
+                aria-live="off"
+              ></div>
+              <p class="caption" id="trace-description"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="results-section wrap"
+        id="findings"
+        aria-labelledby="finding-title"
+      >
+        <div class="section-head">
+          <div>
+            <h2 id="finding-title">The cost of caution.</h2>
+            <p>
+              The primary comparison uses the frozen 1× budget and 24 unique
+              held-out windows.
+            </p>
+          </div>
+          <p class="caption">
+            A claim needs fewer violations, enough accepted windows, and limited
+            recall loss. All three were required before measurement.
+          </p>
+        </div>
+        <div class="outcome-comparison">
+          <div>
+            <p class="outcome-statement">{{FINDING_LONG}}</p>
+            <div class="criteria">{{CRITERIA}}</div>
+          </div>
+          <div>
+            {{OUTCOME_ROWS}}
+            <p class="caption">
+              Three timing repeats per window are grouped, not counted as
+              independent trials. Unconditional violations use all 24 windows as
+              the denominator.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="method-section"
+        id="method"
+        aria-labelledby="method-title"
+      >
+        <div class="wrap method-layout">
+          <div>
+            <h2 id="method-title">A transfer, with boundaries.</h2>
+            <p class="intro">
+              Cosine makes storage design a search problem. This study carries
+              that idea into a small retrieval grammar, then tests a
+              conservative selection rule against its point estimate.
+            </p>
+            <div class="source-links">
+              <a href="{{REPO}}/blob/main/FINDINGS.md">Full findings ↗</a
+              ><a href="{{REPO}}/blob/main/PROTOCOL.md">Frozen protocol ↗</a
+              ><a href="{{REPO}}/tree/main/results">Numeric results ↗</a>
+            </div>
+          </div>
+          <div>
+            <details open>
+              <summary>What comes from Cosine?</summary>
+              <p>
+                Cosine formalizes design primitives, models their cost, searches
+                a constrained space and exposes a Pareto frontier. Its
+                cost-model criteria include conservation: prefer overestimation
+                to underestimation when constraints matter. Its robustness
+                method perturbs workload composition. Our upper prediction rule
+                is a new bounded extension, not a reported Cosine algorithm.
+              </p>
+              <p>
+                <a href="https://www.vldb.org/pvldb/vol15/p112-chatterjee.pdf"
+                  >Read the full paper ↗</a
+                >
+                ·
+                <a href="https://stratos.idreos.ai/"
+                  >Stratos Idreos’s current research ↗</a
+                >
+              </p>
+            </details>
+            <details>
+              <summary>What was actually measured?</summary>
+              <p>
+                All six lexical indexes and 24 ranker/unit/depth/cache
+                combinations ran on 5,183 SciFact documents. The official
+                retrieval test has 300 queries. Training-only duplicate removal
+                left 500 fit queries and 307 calibration queries. Authored
+                arrival schedules provide four request patterns; they are not
+                production logs or distinct-domain shifts.
+              </p>
+              <p>
+                Each complete candidate window starts with its own empty result cache; indexes stay resident.
+                The conservative multiplier uses 24 calibration maxima, each
+                covering every design and all three timing repeats. Neither
+                selector trains on held-out quality or latency.
+              </p>
+            </details>
+            <details>
+              <summary>Where does the evidence stop?</summary>
+              <p>
+                These are local Python in-process timings on one machine, with
+                ordinary background-load variation. A bound calibrated on these
+                schedules is not a safety guarantee under workload shift.
+                Quality estimates use one small dataset; query splits may share
+                evidence documents. No cloud prices, end-to-end RAG answers,
+                dense models, online adaptation or full Cosine engine are
+                evaluated.
+              </p>
+              <p>
+                The public Cosine demo had no explicit repository license, so it
+                was read as reference and none of its code was reused. The
+                <a
+                  href="https://github.com/allenai/scifact/blob/master/LICENSE.md"
+                  >original SciFact license</a
+                >
+                distinguishes claims, abstracts and code. Full corpus text
+                remains outside this repository.
+              </p>
+            </details>
+            <details>
+              <summary>Reproduce and inspect</summary>
+              <p>
+                The repository includes acquisition checksums, source coverage,
+                the frozen protocol, all derived design/window decisions,
+                meaningful tests and a separate validator. Calibration and
+                held-out measurement are separate commands. The website replays
+                saved results; it does not submit queries to a server.
+              </p>
+              <p>
+                <a href="{{REPO}}/blob/main/README.md">Run the study ↗</a> ·
+                <a href="{{REPO}}/blob/main/SOURCE_COVERAGE.md"
+                  >Reading and license ledger ↗</a
+                >
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <footer class="wrap">
+        <p>Harsh Kashyap<br /><a href="{{REPO}}">Source and results ↗</a></p>
+        <p>
+          Independent work, with Codex assistance for implementation, analysis
+          and presentation. No affiliation or endorsement by the paper’s authors
+          or Harvard is implied. Claims refer to this bounded study.
+        </p>
+      </footer>
+    </main>
+    <div id="notice" role="status" hidden></div>
+    <script id="study-summary" type="application/json">
+      {{SUMMARY}}
+    </script>
+    {{EDITOR}}
+    <script src="app.js" defer></script>
+  </body>
+</html>
