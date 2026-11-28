@@ -1,5 +1,7 @@
 <div
   id="ui-edit-bar"
+  role="region"
+  aria-label="Page editing tools"
   style='
     display: none;
     position: fixed;
@@ -44,7 +46,7 @@
         "
         >Edit Mode</span
       >
-      <span style="color: #6b7b8d; font-size: calc(12px * var(--font-scale))"
+      <span style="color: #536273; font-size: calc(12px * var(--font-scale))"
         >Click any text to edit directly</span
       >
     </div>
@@ -1097,6 +1099,7 @@
     <select
       onchange="applyHeading(this.value);this.selectedIndex=0;"
       title="Heading level"
+      aria-label="Heading level"
       style="
         height: 28px;
         border: none;
@@ -1963,6 +1966,8 @@
     updateLineNumbers();
   }
   function updateEditorTabs() {
+    document.getElementById("tab-content").setAttribute("aria-pressed", String(editorTab === "content"));
+    document.getElementById("tab-styles").setAttribute("aria-pressed", String(editorTab === "styles"));
     document.getElementById("tab-content").style.background =
       editorTab === "content" ? "rgba(255,255,255,0.1)" : "transparent";
     document.getElementById("tab-content").style.color =

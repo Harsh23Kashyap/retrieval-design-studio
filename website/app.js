@@ -152,8 +152,8 @@
     $("selection-verdict").textContent = !choice
       ? "Declined. The upper estimate is an empirical guard, not a guarantee."
       : row.actual_p95_ns > budget()
-        ? `The forecast accepted it, but measured p95 exceeded the budget by ${ns(row.actual_p95_ns - budget())}.`
-        : `Measured p95 stayed within this window’s budget. The three repeats ranged from ${ns(row.p95_min_ns)} to ${ns(row.p95_max_ns)}.`;
+        ? `The forecast accepted it, but median measured p95 exceeded the budget by ${ns(row.actual_p95_ns - budget())}.`
+        : `Median measured p95 stayed within this window’s budget. The three repeats ranged from ${ns(row.p95_min_ns)} to ${ns(row.p95_max_ns)}.${row.p95_max_ns > budget() ? " An individual repeat exceeded the budget." : ""}`;
   }
 
   function renderFrontier(rows) {
@@ -182,12 +182,11 @@
         Number(a.design_id === state.inspected) -
         Number(b.design_id === state.inspected),
     );
-    svg += ordered
+    $("frontier-markers").innerHTML = ordered
       .map((r) => {
         const d = data.designs.find((design) => design.id === r.design_id),
           active = r.design_id === state.inspected;
-        const color = active ? "#84243d" : "#706269";
-        return `<g data-design="${r.design_id}"><circle cx="${x(r.actual_p95_ns)}" cy="${y(r.actual_recall)}" r="24" fill="transparent"/><circle cx="${x(r.actual_p95_ns)}" cy="${y(r.actual_recall)}" r="${active ? 15 : 10}" stroke="${color}" fill="${d.cache ? "#f2ecef" : color}" stroke-width="${active ? 3 : 1.5}" vector-effect="non-scaling-stroke"/></g>`;
+        return `<div data-design="${r.design_id}" class="plot-marker${active ? " active" : ""}${d.cache ? " hollow" : ""}" style="left:${x(r.actual_p95_ns) / 10}%;top:${y(r.actual_recall) / 10}%"><i></i></div>`;
       })
       .join("");
     $("frontier-svg").innerHTML = svg;
@@ -208,7 +207,7 @@
           ? "translate(0, -100%)"
           : "translate(-50%, -100%)";
     $("frontier-description").textContent =
-      `${rows.length} measured designs; ${frontier.length} nondominated designs in this window, including ties. The highlighted design’s line spans all three measured p95 values. Inspect designs with the composition controls or data table.`;
+      `${rows.length} measured designs; ${frontier.length} nondominated ${frontier.length === 1 ? "design" : "designs"} in this window, including ties. The highlighted design’s line spans all three measured p95 values. Inspect designs with the composition controls or data table.`;
     $("design-table-caption").textContent =
       `${labels[state.pattern]}, cohort ${state.cohort}. Actual p95 is the median of three repeats; forecast is the unmultiplied point estimate.`;
     $("design-table-body").innerHTML = rows
@@ -404,7 +403,7 @@
         render();
       }),
     );
-    on($("frontier-svg"), "click", (event) => {
+    on($("frontier-plot"), "click", (event) => {
       const target = event.target.closest("[data-design]");
       if (target) inspect(target.dataset.design);
     });

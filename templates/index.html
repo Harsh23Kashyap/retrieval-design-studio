@@ -9,7 +9,7 @@
     <link rel="preload" href="fonts/bricolage-grotesque/bricolage-grotesque-normal-200-800-75-100-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta
       name="description"
-      content="A measured retrieval design study: 24 real SciFact configurations, a latency constraint, and an honest look at conservative selection."
+      content="A measured retrieval design study: 24 real SciFact configurations, a latency constraint, and a test of conservative selection."
     />
     <meta
       property="og:title"
@@ -57,10 +57,11 @@
             <p class="byline">
               Built by Harsh Kashyap · a study of self-designing retrieval
             </p>
-            <h1 id="page-title">Build the right retrieval path.</h1>
+            <h1 id="page-title">Choose a retrieval path.</h1>
             <p class="lead">
-              24 measured designs. One local machine. Move the latency budget
-              and inspect the tradeoff.
+              Compare 24 measured combinations of ranking, chunking, depth and
+              caching. The budget controls replay choices on the same real
+              SciFact queries.
             </p>
             <div class="hero-actions">
               <a class="primary" href="#studio">Choose a design</a
@@ -85,7 +86,7 @@
               </button>
             </div>
             <figure>
-              <svg class="drafting" viewBox="0 0 540 390" aria-hidden="true">
+              <svg class="drafting" viewBox="0 0 650 410" aria-hidden="true">
                 <g fill="none" stroke="#d6cbd0" stroke-width="1">
                   <path
                     d="M25 270 275 140 515 265 265 395ZM25 235l250-130 240 125M25 200 275 70l240 125"
@@ -111,15 +112,7 @@
                     fill="#fbf9fa"
                     stroke="#93818a"
                   />
-                  <text
-                    x="270"
-                    y="288"
-                    text-anchor="middle"
-                    fill="#362a30"
-                    style="font-size:calc(20px * var(--font-scale));font-family:Manrope,sans-serif"
-                  >
-                    Results
-                  </text>
+
                 </g>
                 <g class="rack-node" style="--i:2">
                   <path
@@ -137,15 +130,7 @@
                     fill="#fbf9fa"
                     stroke="#84243d"
                   />
-                  <text
-                    x="270"
-                    y="218"
-                    text-anchor="middle"
-                    fill="#84243d"
-                    style="font-size:calc(20px * var(--font-scale));font-family:Manrope,sans-serif"
-                  >
-                    Cache
-                  </text>
+
                 </g>
                 <g class="rack-node" style="--i:1">
                   <path
@@ -163,15 +148,7 @@
                     fill="#fbf9fa"
                     stroke="#93818a"
                   />
-                  <text
-                    x="270"
-                    y="148"
-                    text-anchor="middle"
-                    fill="#362a30"
-                    style="font-size:calc(20px * var(--font-scale));font-family:Manrope,sans-serif"
-                  >
-                    Units
-                  </text>
+
                 </g>
                 <g class="rack-node" style="--i:0">
                   <path
@@ -186,15 +163,7 @@
                     stroke="#362a30"
                     stroke-width="1.5"
                   />
-                  <text
-                    x="270"
-                    y="79"
-                    text-anchor="middle"
-                    fill="#362a30"
-                    style="font-size:calc(20px * var(--font-scale));font-family:Manrope,sans-serif"
-                  >
-                    Ranker
-                  </text>
+
                 </g>
                 <circle
                   class="signal"
@@ -204,10 +173,16 @@
                   fill="#84243d"
                   opacity="0"
                 />
-              </svg>
+              <g aria-hidden="true">
+<rect x="474" y="60" width="176" height="280" fill="#fbf9fa"/>
+<g fill="none" stroke="#93818a" stroke-width="1"><path d="M428 72h22v16h22M428 142h22v16h22M428 212h22v16h22M428 282h22v16h22"/></g>
+<text x="482" y="95" fill="#362a30" style="font-size:calc(22px * var(--font-scale));font-family:Manrope,sans-serif">Ranker</text>
+<text x="482" y="165" fill="#362a30" style="font-size:calc(22px * var(--font-scale));font-family:Manrope,sans-serif">Units</text>
+<text x="482" y="235" fill="#84243d" style="font-size:calc(22px * var(--font-scale));font-family:Manrope,sans-serif">Cache</text>
+<text x="482" y="305" fill="#362a30" style="font-size:calc(22px * var(--font-scale));font-family:Manrope,sans-serif">Depth</text>
+</g></svg>
               <figcaption class="caption">
-                A small grammar, not a single default: rank, split, retrieve and
-                reuse. Every combination below was actually measured.
+                Ranking, retrieval units, cache and depth form the four design choices. Every combination below was measured.
               </figcaption>
             </figure>
           </div>
@@ -337,8 +312,9 @@
                       viewBox="0 0 1000 1000"
                       preserveAspectRatio="none"
                       aria-hidden="true"
-                    ></svg
-                    ><span class="y-label" style="bottom:0">0%</span
+                    ></svg>
+                    <div id="frontier-markers" aria-hidden="true"></div>
+                    <span class="y-label" style="bottom:0">0%</span
                     ><span class="y-label" style="bottom:50%">50%</span
                     ><span class="y-label" style="bottom:100%">100%</span>
                     <div class="budget-marker" id="budget-marker">
@@ -520,8 +496,7 @@
             </p>
           </div>
           <p class="caption">
-            A claim needs fewer violations, enough accepted windows, and limited
-            recall loss. All three were required before measurement.
+            The three pass/fail conditions below were fixed before measurement.
           </p>
         </div>
         <div class="outcome-comparison">
@@ -534,10 +509,15 @@
             <p class="caption">
               Three timing repeats per window are grouped, not counted as
               independent trials. Unconditional violations use all 24 windows as
-              the denominator.
+              the denominator. The primary cost is the median of three p95 values.
             </p>
+            <p class="caption">{{CONTROL_NOTE}}</p>
           </div>
         </div>
+        <section class="quality-block" aria-labelledby="quality-title">
+          <div class="section-head"><div><h3 id="quality-title">Six indexes, two depths.</h3><p class="caption">Recall across all 300 test queries. Open markers: top 5 documents; filled markers: top 10. Cache settings leave these rankings unchanged.</p></div><div class="source-links"><a href="assets/retrieval-quality.svg">Quality figure ↗</a><a href="assets/latency-prediction.svg">Prediction figure ↗</a></div></div>
+          <div class="quality-chart">{{QUALITY_ROWS}}</div><div class="quality-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div><p class="caption"><a href="assets/retrieval-quality.pdf">Download quality PDF</a> · <a href="assets/latency-prediction.pdf">Download prediction PDF</a> · All numbers come from the saved query rankings.</p>
+        </section>
       </section>
 
       <section
@@ -547,7 +527,7 @@
       >
         <div class="wrap method-layout">
           <div>
-            <h2 id="method-title">A transfer, with boundaries.</h2>
+            <h2 id="method-title">From Cosine to retrieval.</h2>
             <p class="intro">
               Cosine makes storage design a search problem. This study carries
               that idea into a small retrieval grammar, then tests a
@@ -586,7 +566,9 @@
                 All six lexical indexes and 24 ranker/unit/depth/cache
                 combinations ran on 5,183 SciFact documents. The official
                 retrieval test has 300 queries. Training-only duplicate removal
-                left 500 fit queries and 307 calibration queries. Authored
+                left 500 fit queries and 307 calibration queries. Quality uses
+                all 300 test queries; latency windows use 32 query IDs per cohort,
+                or 192 distinct test query IDs. Authored
                 arrival schedules provide four request patterns; they are not
                 production logs or distinct-domain shifts.
               </p>

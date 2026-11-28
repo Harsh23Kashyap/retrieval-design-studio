@@ -7,6 +7,7 @@ import html
 import json
 from pathlib import Path
 import re
+import shutil
 
 from retrieval import DESIGNS
 
@@ -73,12 +74,25 @@ def main():
             outcome_rows += f'<div><small>{rule} · {label.lower()}</small><strong>{metrics[key]} / 24</strong><div class="bar-track"><div class="bar-fill {cls}" style="--width:{metrics[field] * 100:.3f}%"></div></div></div>'
         outcome_rows += '</div>'
     short = "The conservative rule met its local target." if primary["positive"] else "The conservative rule missed its target."
-    context = f'At the frozen 1× budget, point selection accepted {point["accepted"]}/24 windows with {point["violations"]} over-budget choices; the upper rule accepted {upper["accepted"]}/24 with {upper["violations"]}.'
-    long = f'The upper rule accepted {upper["accepted"]} of 24 windows and made {upper["violations"]} over-budget choices. ' + ("All three frozen criteria were met in this local study." if primary["positive"] else "It did not meet all three frozen criteria.")
+    context = f'At the frozen 1× budget, point selection accepted {point["accepted"]}/24 windows with {point["violations"]} median-p95 violations; the upper rule accepted {upper["accepted"]}/24 with {upper["violations"]}.'
+    long = f'The upper rule accepted {upper["accepted"]} of 24 windows with {upper["violations"]} median-p95 violations. ' + ("All three frozen criteria were met in this local study." if primary["positive"] else "It did not meet all three frozen criteria.")
+    fixed = summary["policies"]["1"]["fit-fixed"]
+    fixed_repeats = summary["dependent_repeat_sensitivity_at_reference_budget"]["fit-fixed"]
+    control_note = f'The fit-selected fixed control accepted {fixed["accepted"]}/24 windows with {fixed["violations"]} median-p95 violations. {fixed_repeats["over_budget_repetitions"]} of its {fixed_repeats["accepted_repetitions"]} individual timing repeats exceeded the budget.'
+    quality_rows = []
+    quality = read("test-quality.json")
+    for ranker in ("bm25", "tfidf"):
+        for unit in ("whole", "128", "64"):
+            prefix = f"{ranker}-{unit}"
+            five = next(row["recall"] for row in quality if row["design_id"] == f"{prefix}-k5-off")
+            ten = next(row["recall"] for row in quality if row["design_id"] == f"{prefix}-k10-off")
+            label = ("BM25" if ranker == "bm25" else "TF-IDF") + " / " + ("whole document" if unit == "whole" else f"{unit}-token units")
+            color = "#84243d" if ranker == "bm25" else "#706269"
+            quality_rows.append(f'<div class="quality-row"><span>{label}</span><div class="quality-axis" aria-hidden="true" style="--color:{color}"><i class="quality-range" style="left:{five * 100}%;width:{(ten - five) * 100}%"></i><i class="quality-five" style="left:{five * 100}%"></i><i class="quality-ten" style="left:{ten * 100}%"></i></div><span class="quality-values"><span class="sr-only">Top 5: </span>{five * 100:.1f}% <span aria-hidden="true">→</span><span class="sr-only">, top 10: </span> {ten * 100:.1f}%</span></div>')
     values = {"CSS": page_css(), "EDITOR": (ROOT / "templates/editor.html").read_text(),
               "REPO": summary["repo"], "SUMMARY": json.dumps(small_summary, separators=(",", ":")).replace("</", "<\\/"),
               "FINDING_SHORT": html.escape(short), "FINDING_CONTEXT": html.escape(context), "FINDING_LONG": html.escape(long),
-              "CRITERIA": criteria_html, "OUTCOME_ROWS": outcome_rows, "DESIGN_CONTROLS": controls,
+              "CRITERIA": criteria_html, "OUTCOME_ROWS": outcome_rows, "CONTROL_NOTE": html.escape(control_note), "DESIGN_CONTROLS": controls, "QUALITY_ROWS": "".join(quality_rows),
               "PATTERN_OPTIONS": choices("pattern", [("streaming", "Streaming"), ("recurring", "Recurring"), ("rotating", "Rotating"), ("long-tail", "Long tail")], "recurring"),
               "COHORT_OPTIONS": choices("cohort", [(i, str(i)) for i in range(1, 7)], 1),
               "REPEAT_OPTIONS": choices("repeat", [(i, str(i + 1)) for i in range(3)], 0)}
@@ -87,6 +101,12 @@ def main():
         template = template.replace("{{" + key + "}}", value)
     app_version = hashlib.sha256((ROOT / "website/app.js").read_bytes()).hexdigest()[:12]
     template = template.replace('src="app.js"', f'src="app.js?v={app_version}"')
+    assets = ROOT / "website/assets"
+    assets.mkdir(exist_ok=True)
+    for name in ("retrieval-quality.svg", "retrieval-quality.pdf", "latency-prediction.svg", "latency-prediction.pdf"):
+        shutil.copyfile(ROOT / "figures" / name, assets / name)
+        asset_version = hashlib.sha256((assets / name).read_bytes()).hexdigest()[:12]
+        template = template.replace(f'href="assets/{name}"', f'href="assets/{name}?v={asset_version}"')
     assert "{{" not in template
     (ROOT / "website/index.html").write_text(template)
     print(json.dumps({"designs": len(payload["designs"]), "windows": len(payload["windows"]),
