@@ -26,7 +26,7 @@ Flat-color relative-luminance checks give 13.09:1 for body ink on the page, 5.50
 
 ## Final whole-document scans
 
-The final scans used Chrome after the presentation fixes. The installed Merlin extension injects its own shadow document, which remains included in every scan. Three views report two failing rules confined to that injected document: two unnamed Merlin buttons and its missing HTML language. The application was not changed to suppress an unrelated extension, and the scan used no exclusions.
+These scans cover the interface published at `5e4e0abc995dbd146e2aaac00244639df60811e5`, before the later cold-font correction and one additional editor-row sizing rule. The installed Merlin extension injects its own shadow document, which remains included in every scan. Three views report two failing rules confined to that injected document: two unnamed Merlin buttons and its missing HTML language. The application was not changed to suppress an unrelated extension, and the scan used no exclusions.
 
 | Final view | Text scale / viewport | Application-target violations | Whole-document violations | Passing rules | Contrast-incomplete nodes |
 | --- | --- | ---: | --- | ---: | ---: |
@@ -36,6 +36,8 @@ The final scans used Chrome after the presentation fixes. The installed Merlin e
 | Native source dialog open | 100% / 1440×1000 | 0 | 0 | 20 | 1 |
 
 The first three also retain one `frame-tested` incomplete item for the extension. None reported an uncaught application error. The source dialog makes the background inert, which changes the active scan population; its count is not a second whole-page pass for the background. Text scale was read back explicitly because the tool persists the preference across navigations. At 390 pixels/200%, Source → Styles returned the actual 25,042-character page stylesheet including the new marker rules, and Back ended at 225.34 pixels. Cancel restored the application controls. Text scale and the temporary viewport override were reset after review.
+
+A later shared-editor review added an explicit `min-width: 0` to the already wrapping first row. Native measurement at 390 pixels/200% confirmed Source at x20–127.46, Save at x133.46–212.84, Download at x218.84–356.55 and Cancel at x20–125.75 on the next row. All four actions remained inside the viewport. Cancel restored enabled application controls, and the text scale/viewport were reset. This targeted geometry check is separate from the earlier whole-document scans.
 
 ## Coverage boundaries
 
