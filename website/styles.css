@@ -1,5 +1,12 @@
 @import url("fonts/bricolage-grotesque/font-face.css");
 @import url("fonts/manrope/font-face.css");
+/* Keep the cold-font title's line breaks while Bricolage loads. */
+@font-face {
+  font-family: "Title fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  font-weight: 600;
+  size-adjust: 81.690950%;
+}
 
 :root {
   --font-scale: 1;
@@ -99,6 +106,7 @@ h3 {
   overflow-wrap: anywhere;
 }
 h1 {
+  font-family: "Bricolage Grotesque", "Title fallback", sans-serif;
   font-stretch: 85%;
   font-size: clamp(
     calc(42px * var(--font-scale)),
