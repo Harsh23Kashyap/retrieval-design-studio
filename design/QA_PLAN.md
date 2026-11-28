@@ -1,6 +1,6 @@
 # Native browser review matrix
 
-Actual-result page and full-document audit fixture will be built after held-out validation. This is a plan, not evidence of a pass. The root agent owns supported CUA because this lane's deferred browser surface disappeared; no headless or shell-controlled browser substitute is used.
+Actual-result page and full-document audit fixture will be built after held-out validation. This is a plan, not evidence of a pass. Review uses supported native browser control; no headless or shell-controlled browser substitute is used.
 
 Use the actual page for screenshots and component review. Use `/qa/audited.html` only for the full-document axe scan; the fixture adds a same-origin axe 4.10.3 script, named development region and animation-off audit style. Press **Run full-document axe audit**, then read `#audit-output`. There are no intentional app-element exclusions. `#runtime-errors` records uncaught errors on the fixture. All `website/qa/` content is ignored and excluded from publication.
 
