@@ -1,0 +1,24 @@
+{
+  "status": "Acquisition-only plan; no research protocol or retrieval scoring",
+  "dataset": "BEIR NFCorpus",
+  "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/nfcorpus.zip",
+  "expected_md5": "a89dba18a62ef92f7d323ec890a0d38d",
+  "source_pages": [
+    "https://github.com/beir-cellar/beir/blob/main/README.md",
+    "https://www.cl.uni-heidelberg.de/statnlpgroup/nfcorpus/",
+    "https://huggingface.co/datasets/BeIR/nfcorpus"
+  ],
+  "terms_boundary": "Owner page allows academic use; HF card declares cc-by-sa-4.0. Keep all full query/document text private and retain attribution. Do not treat card metadata as overriding original source rights. No agreement accepted.",
+  "scope": "Download official archive, verify checksum, list members, then inspect schema and split/duplicate metadata only. No indexes, rankings, prediction fitting or latency outcomes.",
+  "allowed_members": [
+    "nfcorpus/corpus.jsonl",
+    "nfcorpus/queries.jsonl",
+    "nfcorpus/qrels/train.tsv",
+    "nfcorpus/qrels/dev.tsv",
+    "nfcorpus/qrels/test.tsv"
+  ],
+  "max_archive_bytes": 52428800,
+  "max_selected_expanded_bytes": 104857600,
+  "isolation": "Separate private workspace directory; do not overwrite original SciFact data or any baseline result.",
+  "claims_boundary": "Public existing benchmark, not newly collected data. Not used in original Stratos study; broader unseen-domain or independent-confirmation claim not yet established. Final cohort, methods, endpoints and budget remain unregistered."
+}
