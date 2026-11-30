@@ -1,0 +1,146 @@
+{
+  "scope": "Full central-paper and baseline implementation review; no new protocol or scored study",
+  "head": "1c5b3b5cd8f5b784500e1a64011f9b07f43e6167",
+  "full_files_read": [
+    {
+      "path": "FINDINGS.md",
+      "sha256": "0f1717d30d94b432bcdfd3c4a180f68f4e94472b4cbd407b0426aa1e4df8797d"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "sha256": "11a477c6104522c9c8b4bce7f715fafda5ef3df8372cb16118d2989ac1a6414c"
+    },
+    {
+      "path": "SOURCE_COVERAGE.md",
+      "sha256": "faeba1d7ae2fcaf71d043a1f1fc03a2d12d1f001bbb690fa03e88b69e614c4cc"
+    },
+    {
+      "path": "REVIEW_NOTES.md",
+      "sha256": "afb70b413bd37964d9068307629d48e90569c267ae00b4d9c5595e07e00ef9b5"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c36a2c904c3d62c5006117362c17f27273de50a51066a2c7a860f678d352758d"
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "3f24ec57d95f93148f798bba7a9612c3178903ce93cd9b6ef32572070b85ad82"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "4e60db86bb920093969ac94ada016ebe5841c09934a9154ac68d37fa9a51341d"
+    }
+  ],
+  "paper_plain_lines_read": [
+    [
+      1,
+      210
+    ],
+    [
+      211,
+      450
+    ],
+    [
+      451,
+      650
+    ],
+    [
+      651,
+      850
+    ],
+    [
+      851,
+      1000
+    ],
+    [
+      1001,
+      1200
+    ],
+    [
+      1201,
+      1400
+    ],
+    [
+      1401,
+      1600
+    ],
+    [
+      1601,
+      1800
+    ],
+    [
+      1801,
+      2000
+    ],
+    [
+      2001,
+      2200
+    ],
+    [
+      2201,
+      2400
+    ],
+    [
+      2401,
+      2671
+    ]
+  ],
+  "paper_plain_total_lines": 2671,
+  "paper_layout_partial_read": [
+    [
+      1,
+      85
+    ]
+  ],
+  "truncated_attempt_not_full_read": "layout86\u2013240 was truncated; replaced by beginning a full plain-text read",
+  "paper_visual_review_done": true,
+  "missing_brief_paths": [
+    "SOURCES.md",
+    "CLAIMS.md",
+    "QUALITY.md",
+    "website/UI-SPEC.md",
+    "website/UI-REVIEW.md"
+  ],
+  "full_paper_text_read": true,
+  "paper_pdf_sha256": "c4a8def566ecbd21a484e6e58a60a4fe038044b63347b8402806f5436551c5c6",
+  "visual_pages_inspected": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "visual_scope": "All6figures,2tables,3algorithms",
+  "implementation_files_read": [
+    {
+      "path": "src/retrieval.py",
+      "lines": 129,
+      "sha256": "c922717d784e3865fb4b56e68681bf192cae139d8f3826b2f476026d984cdfac"
+    },
+    {
+      "path": "src/design.py",
+      "lines": 76,
+      "sha256": "82867a24670d6574ea530f46f75ac7a83358449b9a41df2016afe316f385adc3"
+    },
+    {
+      "path": "src/study.py",
+      "lines": 265,
+      "sha256": "3bb87a68b95c3e1f2dcace60cf3464d64c1eca894630e2788d3147e5ef5895c0"
+    },
+    {
+      "path": "src/validate.py",
+      "lines": 275,
+      "sha256": "a873b4f1c71bd4ab8430c372b595e902742d5afe7cd49add1d88e48bea6d00dd"
+    },
+    {
+      "path": "src/data.py",
+      "lines": 72,
+      "sha256": "15df477815c4f2eef1490e2f00caeffe0c4bf1494fdddd0553eba03ff95ec34f"
+    }
+  ]
+}
