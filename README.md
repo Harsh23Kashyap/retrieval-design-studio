@@ -55,4 +55,4 @@ Acquisition checks the official BEIR release checksum and extracts only the four
 
 Original protocol/implementation hashes remain in `FROZEN_FILES.sha256`, with the initial freeze at commit `11a3dc5`. Website/report/validation changes do not change the primary experiment. The two raw training/text duplicate exclusions were documented before scoring.
 
-Our code is MIT licensed. Self-hosted fonts retain their OFL files. [NOTICE.md](NOTICE.md) separates SciFact's claims, abstract and code licenses and credits the Cosine/BEIR sources. Full claim/abstract text, source PDFs, the unlicensed demo code, raw private rows, personal application material and outreach drafts are excluded. Codex assisted with implementation, analysis, validation and presentation.
+Our code is MIT licensed. Self-hosted fonts retain their OFL files. [NOTICE.md](NOTICE.md) separates SciFact's claims, abstract and code licenses and credits the Cosine/BEIR sources. Full claim/abstract text, source PDFs, the unlicensed demo code, raw private rows, personal application material and outreach drafts are excluded.

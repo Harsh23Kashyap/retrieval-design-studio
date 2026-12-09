@@ -1,6 +1,6 @@
 # Attribution and data boundaries
 
-This repository contains independently written code and original interface/figures by Harsh Kashyap, developed with Codex assistance. Our code is MIT licensed. Font files keep their own SIL Open Font License and provenance alongside the WOFF2 assets.
+This repository contains independently written code and original interface/figures by Harsh Kashyap. Our code is MIT licensed. Font files keep their own SIL Open Font License and provenance alongside the WOFF2 assets.
 
 The research motivation is *Cosine: A Cloud-Cost Optimized Self-Designing Key-Value Storage Engine*, Subarna Chatterjee, Meena Jagadeesan, Wilson Qin and Stratos Idreos, PVLDB 15(1), 112–126, DOI 10.14778/3485450.3485461. Neither its PDF/figures nor the unlicensed public demo code is redistributed here. This retrieval study does not reproduce the full storage engine or its cloud-cost results.
 
