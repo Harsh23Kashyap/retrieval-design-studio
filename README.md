@@ -21,6 +21,9 @@ Quality covers all 300 official test queries. Timed windows use 192 distinct que
 
 Python 3.14, Node 24 and NumPy 2.4.4 were used. The public bundle checks do not download raw corpus text or repeat the expensive measurements.
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
