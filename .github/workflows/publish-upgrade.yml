@@ -25,13 +25,3 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site-v2
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Publish evidence review
-        id: deployment
-        uses: actions/deploy-pages@v4
