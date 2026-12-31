@@ -4,6 +4,8 @@ from html.parser import HTMLParser
 import argparse, hashlib, json, re
 
 REPLACEMENTS = {
+    'The budget controls replay choices on the same real SciFact queries.': 'Change the latency budget to see which designs the selector chooses on the same SciFact queries.',
+    'Choose a saved workload and one of the three frozen budgets.': 'Pick a recorded workload and a study budget.',
     'What it set out to do.': 'Research question.',
     'Method in plain terms.': 'Method.',
     'What this application can establish': 'What the results show',
@@ -122,6 +124,7 @@ def visible_focus(source):
     # Redirect-only index files have no interactive surface.
     if parser.head_end is None: return source
     style='<style id="study-focus-visibility">\n@layer study-focus-visibility {\n  :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {\n    outline: 2px solid #ffffff !important;\n    outline-offset: 2px !important;\n    box-shadow: 0 0 0 4px #24342d !important;\n  }\n}\n</style>\n'
+    style += '<style id="study-narrow-layout">\n@media (max-width: 480px) {\n  #controls { grid-template-columns: minmax(0, 1fr); }\n  #controls .check { display: grid; grid-template-columns: auto minmax(0, 1fr); min-width: 0; overflow-wrap: anywhere; }\n  #controls .check input { width: auto; max-width: max-content; }\n  #controls label { min-width: 0; overflow-wrap: anywhere; }\n  #controls label:has(> select) { min-width: 0; overflow: clip; }\n  #controls select { width: 100%; min-width: 0; min-height: max(44px, 1.65em); }\n  #controls select:focus-visible { outline-offset: -3px !important; box-shadow: none !important; }\n}\n</style>\n'
     return source[:parser.head_end]+style+source[parser.head_end:]
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -133,6 +136,7 @@ def main():
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
         if path.name == "index.html": new=visible_focus(new)
+        new=new.replace('class="scoreboard" aria-label=', 'class="scoreboard" role="group" aria-label=')
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)
