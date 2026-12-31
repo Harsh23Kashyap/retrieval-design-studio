@@ -8,7 +8,9 @@
     },
     "README.md": {
       "before": "c36a2c904c3d62c5006117362c17f27273de50a51066a2c7a860f678d352758d",
-      "after": "86fc0fee85335087a938193a174e775ad51178e82c68f25667dbb6c00b9824f9"
+      "after": "f7dbc907791a6b7cb654d34187cada83769256c9c4b2211a6735435de3cdad43",
+      "website_navigation": "[Interactive review](https://harsh23kashyap.github.io/retrieval-design-studio/upgraded/)",
+      "before_navigation": "86fc0fee85335087a938193a174e775ad51178e82c68f25667dbb6c00b9824f9"
     },
     "templates/index.html": {
       "before": "28d81f7029e136cfa9673774952cc356430c3e70735e96342c7a7e4a30793394",

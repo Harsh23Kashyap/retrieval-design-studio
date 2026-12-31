@@ -20,7 +20,17 @@ def main():
   assert name.endswith(('.md','.html')),name
   before=git('show',baseline+':'+name);after=(ROOT/name).read_bytes()
   assert digest(before)==checks['before'] and digest(after)==checks['after'],name
-  assert re.findall(rb'\d+(?:\.\d+)?',before)==re.findall(rb'\d+(?:\.\d+)?',after),name
+  content=after
+  if 'website_navigation' in checks:
+   assert name=='README.md',name
+   allowed_link='[Interactive review](https://harsh23kashyap.github.io/retrieval-design-studio/upgraded/)'
+   assert checks['website_navigation']==allowed_link,name
+   link=b'\n'+allowed_link.encode()+b'\n'
+   title=re.match(rb'^# [^\n]+\n',after)
+   assert title and after.count(link)==1 and after[title.end():].startswith(link),name
+   content=after[:title.end()]+after[title.end()+len(link):]
+   assert digest(content)==checks['before_navigation'],name
+  assert re.findall(rb'\d+(?:\.\d+)?',before)==re.findall(rb'\d+(?:\.\d+)?',content),name
  for name,expected in workflow_record['files'].items():
   assert name.startswith('.github/workflows/') and name.endswith(('.yml','.yaml')),name
   assert digest((ROOT/name).read_bytes())==expected,name

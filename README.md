@@ -1,5 +1,7 @@
 # Retrieval Design Studio
 
+[Interactive review](https://harsh23kashyap.github.io/retrieval-design-studio/upgraded/)
+
 [Interactive studio](https://harsh23kashyap.github.io/retrieval-design-studio/) · [Findings](FINDINGS.md) · [Frozen protocol](PROTOCOL.md) · [Source coverage](SOURCE_COVERAGE.md)
 
 A measured retrieval-design application based on Cosine's design-space and constrained-search ideas. It compares 24 combinations of lexical ranker, retrieval unit, depth and result caching on SciFact, then replays configuration choices under a latency budget. The extension tests an empirical upper-cost forecast against the same point selector.
