@@ -18,7 +18,9 @@ with tempfile.TemporaryDirectory() as d:
    dest=root/p.relative_to(original);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dest)
 for p in root.rglob('index.html'):
  rel=str(p.relative_to(root).parent);back=posixpath.relpath('.',rel);new=posixpath.relpath('upgraded/',rel)
- nav=f'<nav aria-label="Website versions" style="padding:1rem;text-align:center;font:inherit"><a href="{back}/">Original version</a> · <a href="{new}/">Updated version</a></nav>'
+ nav=(f'<nav aria-label="Website versions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1rem;padding:1rem 1rem 6rem;font:inherit">'
+      f'<a style="display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem" href="{back}/">Original version</a>'
+      f'<a style="display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem" href="{new}/">Updated version</a></nav>')
  t=p.read_text();closings=list(re.finditer('</body>',t,flags=re.I));assert closings
  # Export tools can contain a quoted closing tag. Only insert at the document's final one.
  closing=closings[-1];t=t[:closing.start()]+nav+t[closing.start():];p.write_text(t)
